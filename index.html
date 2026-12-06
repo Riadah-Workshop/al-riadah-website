@@ -82,30 +82,88 @@
             <div class="car-wrap">
               <div class="fx fx-flash"></div>
               <div class="lift"></div>
-              <div class="car-shadow"></div>
-              <svg class="car" viewBox="0 0 400 140" aria-hidden="true">
-                <path class="body" d="M18 100c0-14 6-24 26-27l66-6c22-20 50-34 92-35h46c32 1 58 16 80 33l34 5c18 3 28 12 28 26v10H18z"/>
-                <path class="glass" d="M124 67c18-16 40-27 72-28h34l4 28z"/>
-                <path class="glass" d="M244 39h12c26 1 46 12 62 27l-74 1z"/>
-                <path d="M238 39v68" stroke="#3a4652" stroke-width="1.2"/>
-                <path d="M176 72h16M280 72h16" stroke="#56626d" stroke-width="3" stroke-linecap="round"/>
-                <path class="hot" d="M330 72l40 6c10 2 16 8 18 16h-58z"/>
-                <rect x="372" y="80" width="14" height="7" rx="3" fill="#c7e44a" opacity=".9"/>
-                <rect x="18" y="82" width="10" height="7" rx="3" fill="#ff5d5d" opacity=".9"/>
-                <path class="glow-line" d="M30 84h340"/>
-                <circle cx="95" cy="106" r="33" fill="#0a0e13"/>
-                <circle cx="315" cy="106" r="33" fill="#0a0e13"/>
-                <g class="wheel"><circle cx="95" cy="106" r="26" fill="#0b0e12" stroke="#2b343d" stroke-width="5"/><circle cx="95" cy="106" r="13" fill="#1f2830"/><path d="M95 84v44M73 106h44M80 91l30 30M110 91l-30 30" stroke="#3a4652" stroke-width="2.5"/><circle cx="95" cy="106" r="4" fill="#c7e44a"/></g>
-                <g class="wheel"><circle cx="315" cy="106" r="26" fill="#0b0e12" stroke="#2b343d" stroke-width="5"/><circle cx="315" cy="106" r="13" fill="#1f2830"/><path d="M315 84v44M293 106h44M300 91l30 30M330 91l-30 30" stroke="#3a4652" stroke-width="2.5"/><circle cx="315" cy="106" r="4" fill="#c7e44a"/></g>
+              <svg class="car" viewBox="0 0 600 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#5b6b7d"/><stop offset=".28" stop-color="#2c3a4a"/><stop offset=".62" stop-color="#172230"/><stop offset="1" stop-color="#0b121b"/>
+                  </linearGradient>
+                  <linearGradient id="cShine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="cGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2a4058"/><stop offset=".5" stop-color="#0b1622"/><stop offset="1" stop-color="#05090f"/>
+                  </linearGradient>
+                  <radialGradient id="cRim" cx=".4" cy=".35" r=".75">
+                    <stop offset="0" stop-color="#d9e0e7"/><stop offset=".55" stop-color="#7b8794"/><stop offset="1" stop-color="#2b333d"/>
+                  </radialGradient>
+                  <radialGradient id="cShadow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="cBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+                  <g id="cWheel">
+                    <circle r="38" fill="#080b10"/>
+                    <circle r="35" fill="none" stroke="#1d252f" stroke-width="3"/>
+                    <circle r="27" fill="#11171e"/>
+                    <path d="M-17-14a22 22 0 0 1 18-8" stroke="#c7e44a" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <circle r="25" fill="none" stroke="url(#cRim)" stroke-width="3"/>
+                    <g fill="url(#cRim)">
+                      <path d="M-3-6 L-4-24 L4-24 L3-6Z"/>
+                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(72)"/>
+                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(144)"/>
+                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(216)"/>
+                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(288)"/>
+                    </g>
+                    <circle r="7" fill="#9aa5b1"/><circle r="3" fill="#c7e44a"/>
+                  </g>
+                </defs>
+                <ellipse cx="302" cy="190" rx="290" ry="10" fill="url(#cShadow)"/>
+                <!-- body -->
+                <path id="cBodyPath" class="body" d="M44 160 L32 134 Q27 110 38 97 L54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 Q592 132 588 152 L578 160 L510 160 A44 44 0 0 0 426 160 L178 160 A44 44 0 0 0 94 160 Z" fill="url(#cBody)"/>
+                <path d="M54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 L560 112 Q520 104 440 96 L150 90 Q90 92 54 98Z" fill="url(#cShine)"/>
+                <!-- glass -->
+                <path d="M206 84 Q238 58 298 54 L312 54 L312 84Z" fill="url(#cGlass)" stroke="#8b98a6" stroke-opacity=".5"/>
+                <path d="M322 54 L344 54 Q380 56 412 82 L322 84Z" fill="url(#cGlass)" stroke="#8b98a6" stroke-opacity=".5"/>
+                <path d="M232 62 L262 56 L238 82 L218 82Z" fill="#fff" opacity=".07"/>
+                <path d="M350 58 L370 60 L344 82 L330 82Z" fill="#fff" opacity=".07"/>
+                <!-- panel lines, handles, mirror, skirt -->
+                <g fill="none" stroke="#05090e" stroke-width="1.6" opacity=".9">
+                  <path d="M317 86 L317 156"/>
+                  <path d="M206 86 Q199 120 204 156"/>
+                  <path d="M432 90 Q438 120 430 156"/>
+                  <path d="M480 96 Q500 99 560 110"/>
+                  <path d="M60 99 Q90 96 130 95"/>
+                </g>
+                <path d="M150 89 L522 99" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
+                <rect x="290" y="99" width="20" height="4" rx="2" fill="#8b98a6"/>
+                <rect x="404" y="101" width="20" height="4" rx="2" fill="#8b98a6"/>
+                <path d="M414 84 L434 79 L440 90 L420 93Z" fill="#1b2735" stroke="#5b6b7d" stroke-width="1"/>
+                <path d="M184 154 L420 154" stroke="#05090e" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+                <path d="M516 152 L582 150" stroke="#05090e" stroke-width="4" opacity=".7"/>
+                <!-- lights -->
+                <path d="M546 104 L578 111 Q585 117 579 121 L540 113Z" fill="#e9f3ff"/>
+                <path d="M548 116 L576 121" stroke="#c7e44a" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="590" cy="118" rx="16" ry="8" fill="#c7e44a" opacity=".35" filter="url(#cBlur)"/>
+                <path d="M33 101 L58 92 L60 103 L35 109Z" fill="#ff4d4d"/>
+                <ellipse cx="30" cy="104" rx="12" ry="7" fill="#ff4d4d" opacity=".35" filter="url(#cBlur)"/>
+                <!-- diagnosis glow + handover outline -->
+                <ellipse class="hot" cx="520" cy="112" rx="56" ry="18" filter="url(#cBlur)"/>
+                <path class="glow-line" d="M44 160 L32 134 Q27 110 38 97 L54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 Q592 132 588 152 L578 160 L510 160 A44 44 0 0 0 426 160 L178 160 A44 44 0 0 0 94 160 Z"/>
+                <!-- wheels -->
+                <g transform="translate(136 150)"><g class="wheel"><use href="#cWheel"/></g></g>
+                <g transform="translate(468 150)"><g class="wheel"><use href="#cWheel"/></g></g>
               </svg>
               <div class="fx fx-scan"></div>
               <div class="fx fx-sparks"></div>
-              <div class="fx fx-shine"></div>
-              <div class="hotspot warn below" data-x="79" data-y="76"><span data-en="Front pads: replace">الفحمات الأمامية: تغيير</span></div>
-              <div class="hotspot warn" data-x="89" data-y="52"><span data-en="Oil change due">موعد تغيير الزيت</span></div>
-              <div class="hotspot" data-x="24" data-y="76"><span data-en="Rear brakes OK">الفرامل الخلفية سليمة</span></div>
+              <div class="hotspot warn" data-x="78" data-y="75"><b>1</b></div>
+              <div class="hotspot warn" data-x="88" data-y="52"><b>2</b></div>
+              <div class="hotspot" data-x="22.7" data-y="75"><b>3</b></div>
             </div>
-            <span class="ws-tag">AL-RIADAH · THUQBAH</span>
+            <div class="findings">
+              <b data-en="Diagnosis">التشخيص</b>
+              <div><i class="warn">1</i><span data-en="Front brake pads: replace">الفحمات الأمامية: تغيير</span></div>
+              <div><i class="warn">2</i><span data-en="Engine oil: change due">زيت المحرك: موعد التغيير</span></div>
+              <div><i>3</i><span data-en="Rear brakes: good">الفرامل الخلفية: سليمة</span></div>
+            </div>
           </div>
 
           <!-- The client platform, on the phone -->
