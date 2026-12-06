@@ -10,26 +10,24 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: hero, the scroll-driven **car journey** through the workshop with the client platform on a phone, strong points, programs, services |
-| `services.html` | The six service areas, maintenance tips, FAQ |
-| `packages.html` | Maintenance packages and the oil-change calculator |
-| `fleet.html` | Fleet contracts, plus the **Nuqati control room** demo |
-| `nuqati.html` | Nuqati driver-behaviour platform, with the control room demo |
-| `platform.html` | The client maintenance platform (links to the live portal) |
-| `training.html` | Training programs |
+| `index.html` | Home: hero, the scroll-driven **car journey**, what makes us different, goals, programs, services, team |
+| `services.html` | All eight services, maintenance tips, oil-change calculator, FAQ |
+| `nuqati.html` | Nuqati program with the **live control room** demo, its six features and goals |
+| `platform.html` | The online maintenance platform for clients and companies |
+| `fleet.html` | Fleet contracts, with the control room demo |
+| `team.html` | Our team |
 
 ## Where to edit things
 
 - **Text:** Arabic is written in the HTML. The English version of each element is in its `data-en="…"` attribute.
-- **Header, footer, WhatsApp button, phone number, portal links:** `assets/js/site.js` (top of the file).
-- **Styles and colours:** `assets/css/site.css` (variables at the top; `--lime` is the brand accent).
+- **Team:** add a person in `assets/js/team.js` (copy a block) and put their portrait in `assets/img/team/`. They appear on the home page and the team page automatically.
+- **Goals:** the five goals are in `assets/js/site.js` (`GOALS`), shown on the home and Nuqati pages.
+- **Header, footer, WhatsApp button, phone number, portal links:** top of `assets/js/site.js`.
+- **Colours:** `assets/css/site.css`, variables at the top. The palette follows the Nuqati logo (navy `--bg`, lime `--lime`).
+- **Logo:** `assets/img/logo-emblem.png` (header, watermarks, team cards) and `assets/img/logo-full.png` (footer).
 - **Homepage journey:** markup in `index.html` (`.journey`), behaviour in `assets/js/journey.js`.
-- **Nuqati control room:** `assets/js/control-room.js`. It uses sample drivers and a stylised map; it is a demo, not live data.
-- **Oil-change calculator:** `assets/js/packages.js`.
-
-## Content still to confirm
-
-Pages marked "Draft content" (`packages.html`, `training.html`) use placeholder package contents and training programs. Replace them with the real offer, and add prices if you want them shown. Real workshop photos can replace `assets/img/workshop-hero.jpg`.
+- **Nuqati control room:** `assets/js/control-room.js`. Sample drivers on a stylised map; a demo, not live data.
+- **Oil-change calculator:** `assets/js/estimator.js`.
 
 ## Publish with GitHub Pages
 

@@ -1,4 +1,4 @@
-/* Oil change calculator on the packages page */
+/* Oil change calculator on the services page */
 (function () {
   'use strict';
   var km = document.getElementById('km');
