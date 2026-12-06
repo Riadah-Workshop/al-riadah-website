@@ -1,31 +1,41 @@
 # Al-Riadah Automotive Care website
 
-A responsive, Arabic-first static website for حلول الريادة لصيانة السيارات, with an English language toggle and direct links to the client maintenance portal and Nuqati dashboard.
-
-## Preview locally
-
-Open `index.html` in a browser, or run a simple static server from this directory:
+A static, Arabic-first website for حلول الريادة لصيانة السيارات with an English switch. No build step: open `index.html` or serve the folder.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-Then visit `http://localhost:8000`.
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Home: hero, the scroll-driven **car journey** through the workshop with the client platform on a phone, strong points, programs, services |
+| `services.html` | The six service areas, maintenance tips, FAQ |
+| `packages.html` | Maintenance packages and the oil-change calculator |
+| `fleet.html` | Fleet contracts, plus the **Nuqati control room** demo |
+| `nuqati.html` | Nuqati driver-behaviour platform, with the control room demo |
+| `platform.html` | The client maintenance platform (links to the live portal) |
+| `training.html` | Training programs |
+
+## Where to edit things
+
+- **Text:** Arabic is written in the HTML. The English version of each element is in its `data-en="…"` attribute.
+- **Header, footer, WhatsApp button, phone number, portal links:** `assets/js/site.js` (top of the file).
+- **Styles and colours:** `assets/css/site.css` (variables at the top; `--lime` is the brand accent).
+- **Homepage journey:** markup in `index.html` (`.journey`), behaviour in `assets/js/journey.js`.
+- **Nuqati control room:** `assets/js/control-room.js`. It uses sample drivers and a stylised map; it is a demo, not live data.
+- **Oil-change calculator:** `assets/js/packages.js`.
+
+## Content still to confirm
+
+Pages marked "Draft content" (`packages.html`, `training.html`) use placeholder package contents and training programs. Replace them with the real offer, and add prices if you want them shown. Real workshop photos can replace `assets/img/workshop-hero.jpg`.
 
 ## Publish with GitHub Pages
 
-1. Create a GitHub repository for the website.
-2. Upload the files in this folder, keeping `assets/workshop-hero.png` beside `index.html`.
-3. In repository settings, enable **Pages** and select the main branch/root.
-4. Connect the repository or deployed files to your hosting provider and point `al-riadah.sa` after checking the DNS records.
+1. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
+2. Under **Custom domain**, enter `al-riadah.sa` (this creates a `CNAME` file).
+3. At your domain registrar, point the apex domain to GitHub Pages' A records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` as a CNAME to `riadah-workshop.github.io`.
+4. Once the certificate is issued, tick **Enforce HTTPS**.
 
-This is a static front-end only. It does not replace the client portal or Nuqati backend; the buttons open those existing services.
-
-## Content and assets
-
-- `index.html`: site content and structure
-- `styles.css`: responsive design
-- `script.js`: language toggle and mobile navigation
-- `assets/workshop-hero.png`: custom generated workshop hero image
-
-Other service photos load from Unsplash and require an internet connection. Replace them with workshop-owned photos before launch if you want the site to show your actual premises and team.
+The client portal (`client.wrshah.com`) and Nuqati dashboard (`nuqati.al-riadah.sa`) are separate services; the site links to them.
