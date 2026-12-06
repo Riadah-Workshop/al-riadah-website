@@ -339,7 +339,7 @@ html[dir="rtl"] .program:hover .go b { transform: rotate(45deg); }
 }
 .journey-stage > * { min-height: 0; max-height: 100%; }
 .workshop {
-  position: relative; height: 100%; max-height: 500px; min-height: 0; align-self: center; border-radius: 24px; container-type: size;
+  position: relative; height: 100%; max-height: 450px; min-height: 0; align-self: center; border-radius: 24px; container-type: size;
   background:
     radial-gradient(60% 80% at 50% 0%, rgba(199,228,74,.08), transparent 70%),
     linear-gradient(180deg, #0c1828 0%, #08121f 60%, #060e19 100%);
@@ -355,7 +355,7 @@ html[dir="rtl"] .program:hover .go b { transform: rotate(45deg); }
 .bay-label.on i { background: var(--lime); color: #000; border-color: var(--lime); box-shadow: 0 0 20px rgba(199,228,74,.6); }
 .bay-label.done i { border-color: var(--lime); color: var(--lime); }
 .car-wrap {
-  position: absolute; bottom: 9%; left: 0; width: min(46cqw, 150cqh, 620px);
+  position: absolute; bottom: 9%; left: 0; width: min(54cqw, 160cqh, 700px);
   transform: translateX(var(--car-x, 0px)); will-change: transform;
 }
 .car-wrap .car { width: 100%; overflow: visible; }
