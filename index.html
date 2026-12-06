@@ -82,81 +82,70 @@
             <div class="car-wrap">
               <div class="fx fx-flash"></div>
               <div class="lift"></div>
-              <svg class="car" viewBox="0 0 600 200" aria-hidden="true">
-                <defs>
-                  <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#5b6b7d"/><stop offset=".28" stop-color="#2c3a4a"/><stop offset=".62" stop-color="#172230"/><stop offset="1" stop-color="#0b121b"/>
-                  </linearGradient>
-                  <linearGradient id="cShine" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="cGlass" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#2a4058"/><stop offset=".5" stop-color="#0b1622"/><stop offset="1" stop-color="#05090f"/>
-                  </linearGradient>
-                  <radialGradient id="cRim" cx=".4" cy=".35" r=".75">
-                    <stop offset="0" stop-color="#d9e0e7"/><stop offset=".55" stop-color="#7b8794"/><stop offset="1" stop-color="#2b333d"/>
-                  </radialGradient>
-                  <radialGradient id="cShadow" cx=".5" cy=".5" r=".5">
-                    <stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-                  </radialGradient>
-                  <filter id="cBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-                  <g id="cWheel">
-                    <circle r="38" fill="#080b10"/>
-                    <circle r="35" fill="none" stroke="#1d252f" stroke-width="3"/>
-                    <circle r="27" fill="#11171e"/>
-                    <path d="M-17-14a22 22 0 0 1 18-8" stroke="#c7e44a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                    <circle r="25" fill="none" stroke="url(#cRim)" stroke-width="3"/>
-                    <g fill="url(#cRim)">
-                      <path d="M-3-6 L-4-24 L4-24 L3-6Z"/>
-                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(72)"/>
-                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(144)"/>
-                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(216)"/>
-                      <path d="M-3-6 L-4-24 L4-24 L3-6Z" transform="rotate(288)"/>
-                    </g>
-                    <circle r="7" fill="#9aa5b1"/><circle r="3" fill="#c7e44a"/>
-                  </g>
-                </defs>
-                <ellipse cx="302" cy="190" rx="290" ry="10" fill="url(#cShadow)"/>
-                <!-- body -->
-                <path id="cBodyPath" class="body" d="M44 160 L32 134 Q27 110 38 97 L54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 Q592 132 588 152 L578 160 L510 160 A44 44 0 0 0 426 160 L178 160 A44 44 0 0 0 94 160 Z" fill="url(#cBody)"/>
-                <path d="M54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 L560 112 Q520 104 440 96 L150 90 Q90 92 54 98Z" fill="url(#cShine)"/>
-                <!-- glass -->
-                <path d="M206 84 Q238 58 298 54 L312 54 L312 84Z" fill="url(#cGlass)" stroke="#8b98a6" stroke-opacity=".5"/>
-                <path d="M322 54 L344 54 Q380 56 412 82 L322 84Z" fill="url(#cGlass)" stroke="#8b98a6" stroke-opacity=".5"/>
-                <path d="M232 62 L262 56 L238 82 L218 82Z" fill="#fff" opacity=".07"/>
-                <path d="M350 58 L370 60 L344 82 L330 82Z" fill="#fff" opacity=".07"/>
-                <!-- panel lines, handles, mirror, skirt -->
-                <g fill="none" stroke="#05090e" stroke-width="1.6" opacity=".9">
-                  <path d="M317 86 L317 156"/>
-                  <path d="M206 86 Q199 120 204 156"/>
-                  <path d="M432 90 Q438 120 430 156"/>
-                  <path d="M480 96 Q500 99 560 110"/>
-                  <path d="M60 99 Q90 96 130 95"/>
-                </g>
-                <path d="M150 89 L522 99" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
-                <rect x="290" y="99" width="20" height="4" rx="2" fill="#8b98a6"/>
-                <rect x="404" y="101" width="20" height="4" rx="2" fill="#8b98a6"/>
-                <path d="M414 84 L434 79 L440 90 L420 93Z" fill="#1b2735" stroke="#5b6b7d" stroke-width="1"/>
-                <path d="M184 154 L420 154" stroke="#05090e" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-                <path d="M516 152 L582 150" stroke="#05090e" stroke-width="4" opacity=".7"/>
-                <!-- lights -->
-                <path d="M546 104 L578 111 Q585 117 579 121 L540 113Z" fill="#e9f3ff"/>
-                <path d="M548 116 L576 121" stroke="#c7e44a" stroke-width="2.5" stroke-linecap="round"/>
-                <ellipse cx="590" cy="118" rx="16" ry="8" fill="#c7e44a" opacity=".35" filter="url(#cBlur)"/>
-                <path d="M33 101 L58 92 L60 103 L35 109Z" fill="#ff4d4d"/>
-                <ellipse cx="30" cy="104" rx="12" ry="7" fill="#ff4d4d" opacity=".35" filter="url(#cBlur)"/>
-                <!-- diagnosis glow + handover outline -->
-                <ellipse class="hot" cx="520" cy="112" rx="56" ry="18" filter="url(#cBlur)"/>
-                <path class="glow-line" d="M44 160 L32 134 Q27 110 38 97 L54 89 Q96 80 154 76 L192 72 Q238 49 302 46 L352 46 Q394 48 442 84 L522 94 Q566 100 583 116 Q592 132 588 152 L578 160 L510 160 A44 44 0 0 0 426 160 L178 160 A44 44 0 0 0 94 160 Z"/>
-                <!-- wheels -->
-                <g transform="translate(136 150)"><g class="wheel"><use href="#cWheel"/></g></g>
-                <g transform="translate(468 150)"><g class="wheel"><use href="#cWheel"/></g></g>
-              </svg>
+              <svg class="car" viewBox="0 0 800 250" aria-hidden="true"><defs>
+  <linearGradient id="pPaintA" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="200">
+    <stop offset="0" stop-color="#b9c6d3"/>
+    <stop offset=".22" stop-color="#5c6c7e"/>
+    <stop offset=".42" stop-color="#202b38"/>
+    <stop offset=".5" stop-color="#7d8fa3"/>
+    <stop offset=".6" stop-color="#202b38"/>
+    <stop offset=".86" stop-color="#141c26"/>
+    <stop offset="1" stop-color="#06090e"/>
+  </linearGradient>
+  <linearGradient id="pSheenA" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".35" stop-color="#fff" stop-opacity=".0"/>
+    <stop offset=".55" stop-color="#fff" stop-opacity=".28"/>
+    <stop offset=".75" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="pGlassA" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2d4964"/>
+    <stop offset=".45" stop-color="#0d1a28"/>
+    <stop offset="1" stop-color="#04080d"/>
+  </linearGradient>
+  <linearGradient id="pGlassHiA" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#bfe3ff" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="pRimA" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#e6ebf0"/><stop offset=".45" stop-color="#8a96a3"/><stop offset="1" stop-color="#262d36"/>
+  </radialGradient>
+  <radialGradient id="pShadowA" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="pGlowA" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="pSoftA" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs><ellipse cx="400" cy="236" rx="380" ry="12" fill="url(#pShadowA)"/>
+<ellipse cx="170" cy="237" rx="57" ry="6" fill="#000" opacity=".9" filter="url(#pSoftA)"/>
+<ellipse cx="622" cy="237" rx="57" ry="6" fill="#000" opacity=".9" filter="url(#pSoftA)"/><path class="body" d="M86 200 C70 196 64 176 67 156 C69 138 76 126 92 119 L124 110 C196 92 268 70 366 62 C428 57 476 62 516 80 C546 94 570 110 596 118 C664 127 728 136 760 148 C780 156 787 174 781 190 L772 200 L677 200 A56 56 0 0 0 567 200 L225 200 A56 56 0 0 0 115 200 Z" fill="url(#pPaintA)"/><path d="M86 200 C70 196 64 176 67 156 C69 138 76 126 92 119 L124 110 C196 92 268 70 366 62 C428 57 476 62 516 80 C546 94 570 110 596 118 C664 127 728 136 760 148 C780 156 787 174 781 190 L772 200 L677 200 A56 56 0 0 0 567 200 L225 200 A56 56 0 0 0 115 200 Z" fill="url(#pSheenA)" opacity=".8"/><path d="M226 106 C292 84 362 73 424 72 C474 72 510 84 546 106 L552 114 L244 116 Z" fill="url(#pGlassA)" stroke="#c9d3dd" stroke-opacity=".55" stroke-width="1.4"/><path d="M300 86 C350 76 400 74 440 75 L404 112 L270 114 Z" fill="url(#pGlassHiA)"/><path d="M402 74 L398 115" stroke="#05090e" stroke-width="5"/><path d="M118 126 C300 114 520 116 764 152" stroke="#fff" stroke-opacity=".38" stroke-width="1.3" fill="none"/><path d="M240 168 C380 162 480 162 560 168" stroke="#000" stroke-opacity=".45" stroke-width="2" fill="none"/><path d="M232 186 L560 186" stroke="#05080c" stroke-width="9" stroke-linecap="round" opacity=".85"/><g stroke="#03060a" stroke-width="1.4" fill="none" opacity=".85"><path d="M400 116 L404 184"/><path d="M548 116 C560 140 562 166 556 186"/><path d="M246 118 C238 140 238 166 244 186"/></g><rect x="326" y="128" width="28" height="3.5" rx="1.75" fill="#c9d3dd" opacity=".7"/><rect x="474" y="130" width="28" height="3.5" rx="1.75" fill="#c9d3dd" opacity=".7"/><path d="M548 112 L566 106 L572 114 L556 118Z" fill="#111a24" stroke="#c9d3dd" stroke-opacity=".4"/><path d="M700 140 C730 144 756 151 776 163" stroke="#c7e44a" stroke-width="7" fill="none" opacity=".6" filter="url(#pGlowA)"/><path d="M700 140 C730 144 756 151 776 163" stroke="#f4ffd0" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M68 136 L120 118" stroke="#ff3b3b" stroke-width="8" opacity=".55" filter="url(#pGlowA)"/><path d="M68 136 L120 118" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/><path d="M740 186 L776 184" stroke="#05080c" stroke-width="4" stroke-linecap="round"/><ellipse class="hot" cx="700" cy="150" rx="70" ry="20" filter="url(#pGlowA)"/><path class="glow-line" d="M86 200 C70 196 64 176 67 156 C69 138 76 126 92 119 L124 110 C196 92 268 70 366 62 C428 57 476 62 516 80 C546 94 570 110 596 118 C664 127 728 136 760 148 C780 156 787 174 781 190 L772 200 L677 200 A56 56 0 0 0 567 200 L225 200 A56 56 0 0 0 115 200 Z"/><g transform="translate(170 186)">
+  <circle r="52" fill="#07090c"/>
+  <circle r="49" fill="none" stroke="#1a2029" stroke-width="2"/>
+  <circle r="42.52" fill="#0d1117"/>
+  <path d="M-28.5 -21.7 A35.6 35.6 0 0 1 -2.0 -35.6" stroke="#c7e44a" stroke-width="8.3" fill="none" stroke-linecap="round"/>
+  <g class="wheel">
+    <circle r="39.52" fill="none" stroke="url(#pRimA)" stroke-width="2.5"/>
+    <g fill="url(#pRimA)" opacity=".95"><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(0)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(36)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(72)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(108)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(144)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(180)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(216)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(252)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(288)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(324)"/></g>
+    <circle r="10.3" fill="#1d242d" stroke="url(#pRimA)" stroke-width="1.5"/>
+    <circle r="4.0" fill="#c7e44a"/>
+  </g>
+</g><g transform="translate(622 186)">
+  <circle r="52" fill="#07090c"/>
+  <circle r="49" fill="none" stroke="#1a2029" stroke-width="2"/>
+  <circle r="42.52" fill="#0d1117"/>
+  <path d="M-28.5 -21.7 A35.6 35.6 0 0 1 -2.0 -35.6" stroke="#c7e44a" stroke-width="8.3" fill="none" stroke-linecap="round"/>
+  <g class="wheel">
+    <circle r="39.52" fill="none" stroke="url(#pRimA)" stroke-width="2.5"/>
+    <g fill="url(#pRimA)" opacity=".95"><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(0)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(36)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(72)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(108)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(144)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(180)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(216)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(252)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(288)"/><path d="M-4.7 -9.9 L-7.9 -37.5 L2.4 -38.3 L4.0 -9.9Z" transform="rotate(324)"/></g>
+    <circle r="10.3" fill="#1d242d" stroke="url(#pRimA)" stroke-width="1.5"/>
+    <circle r="4.0" fill="#c7e44a"/>
+  </g>
+</g></svg>
               <div class="fx fx-scan"></div>
               <div class="fx fx-sparks"></div>
-              <div class="hotspot warn" data-x="78" data-y="75"><b>1</b></div>
-              <div class="hotspot warn" data-x="88" data-y="52"><b>2</b></div>
-              <div class="hotspot" data-x="22.7" data-y="75"><b>3</b></div>
+              <div class="hotspot warn" data-x="77.75" data-y="74"><b>1</b></div>
+              <div class="hotspot warn" data-x="90" data-y="58"><b>2</b></div>
+              <div class="hotspot" data-x="21.25" data-y="74"><b>3</b></div>
             </div>
             <div class="findings">
               <b data-en="Diagnosis">التشخيص</b>
@@ -172,7 +161,7 @@
               <div class="phone-notch"></div>
               <div class="app-bar">
                 <small data-en="Maintenance platform · demo">منصة الصيانة · عرض توضيحي</small>
-                <b data-en="Toyota Camry 2021">تويوتا كامري 2021</b>
+                <b data-en="My car · 2024">مركبتي · 2024</b>
                 <span class="plate">1427 ر ي د</span>
               </div>
               <div class="app-status"><i></i><i></i><i></i><i></i><i></i></div>
