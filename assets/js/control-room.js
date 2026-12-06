@@ -20,11 +20,11 @@
     { key: 'brake', ar: 'فرملة مفاجئة', en: 'Harsh braking', delta: -2, color: '#ffb547', w: 3 },
     { key: 'speed', ar: 'تجاوز السرعة', en: 'Speeding', delta: -3, color: '#ff5d5d', w: 2 },
     { key: 'corner', ar: 'انعطاف حاد', en: 'Sharp cornering', delta: -1, color: '#ffb547', w: 2 },
-    { key: 'smooth', ar: 'رحلة سلسة مكتملة', en: 'Smooth trip completed', delta: 1, color: '#c9f04b', w: 4 },
+    { key: 'smooth', ar: 'رحلة سلسة مكتملة', en: 'Smooth trip completed', delta: 1, color: '#c7e44a', w: 4 },
     { key: 'service', ar: 'موعد صيانة قريب', en: 'Service due soon', delta: 0, color: '#5ee0ff', w: 1 }
   ];
 
-  function scoreColor(s) { return s >= 85 ? '#c9f04b' : s >= 72 ? '#ffb547' : '#ff5d5d'; }
+  function scoreColor(s) { return s >= 85 ? '#c7e44a' : s >= 72 ? '#ffb547' : '#ff5d5d'; }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) {
     var total = arr.reduce(function (s, e) { return s + (e.w || 1); }, 0);
@@ -64,9 +64,9 @@
       '<div><small data-en="Fleet average score">متوسط نقاط الأسطول</small><b data-k="avg">0</b></div>' +
       '<div><small data-en="Trips today">رحلات اليوم</small><b data-k="trips">0</b></div>' +
       '<div><small data-en="Open alerts">تنبيهات مفتوحة</small><b class="warn" data-k="alerts">0</b></div></div>' +
-      '<div class="ctrl-body"><div class="ctrl-map"><canvas aria-label="Fleet map demo" role="img"></canvas>' +
+      '<div class="ctrl-body"><div class="ctrl-map"><div class="wm" aria-hidden="true"></div><canvas aria-label="Fleet map demo" role="img"></canvas>' +
       '<div class="driver-card" aria-live="polite"></div>' +
-      '<div class="map-hint" data-en="Tap any vehicle to see its driver">اضغط على أي مركبة لعرض سائقها</div></div>' +
+      '<div class="map-hint" data-en="Live and historical tracking · tap any vehicle">تتبع مباشر وتاريخي · اضغط على أي مركبة</div></div>' +
       '<div class="ctrl-side"><div class="ctrl-panel"><h4><span data-en="Driver leaderboard">ترتيب السائقين</span><span data-en="Score">النقاط</span></h4><div class="leader"></div></div>' +
       '<div><div class="ctrl-panel" style="border:0;padding-bottom:0"><h4><span data-en="Live events">الأحداث المباشرة</span></h4></div><div class="feed"></div></div></div></div>';
     // translate the freshly built nodes
@@ -114,7 +114,7 @@
       var v = {
         i: i, d: d, score: scores[i], from: start, to: null, t: 0,
         speed: rand(0.22, 0.38), trips: Math.round(rand(8, 22)), km: Math.round(rand(180, 640)),
-        brakes: Math.round(rand(0, 6)), speeding: Math.round(rand(0, 4)), trail: [], route: null, status: 'drive'
+        brakes: Math.round(rand(0, 6)), speeding: Math.round(rand(0, 4)), nextService: Math.round(rand(3, 80)) * 50, trail: [], route: null, status: 'drive'
       };
       v.to = self.nextNode(v);
       return v;
@@ -212,10 +212,12 @@
       '<dl><div><dt>' + t('رحلات هذا الأسبوع', 'Trips this week') + '</dt><dd>' + v.trips + '</dd></div>' +
       '<div><dt>' + t('المسافة', 'Distance') + '</dt><dd>' + v.km + ' km</dd></div>' +
       '<div><dt>' + t('فرملة مفاجئة', 'Harsh braking') + '</dt><dd>' + v.brakes + '</dd></div>' +
-      '<div><dt>' + t('تجاوز السرعة', 'Speeding') + '</dt><dd>' + v.speeding + '</dd></div></dl>' +
+      '<div><dt>' + t('تجاوز السرعة', 'Speeding') + '</dt><dd>' + v.speeding + '</dd></div>' +
+      '<div><dt>' + t('الصيانة القادمة بعد', 'Next service in') + '</dt><dd style="color:' + (v.nextService < 800 ? '#ffb547' : 'inherit') + '">' + v.nextService.toLocaleString('en-US') + ' km</dd></div>' +
+      '<div><dt>' + t('تسليم المركبة', 'Vehicle handover') + '</dt><dd>' + t('موثق ✓', 'Signed ✓') + '</dd></div></dl>' +
       (v.status === 'drive'
         ? '<button class="btn btn-sm no-magnet" data-send>' + t('أرسلها إلى الورشة', 'Send to the workshop') + ' <span class="arr">↗</span></button>'
-        : '<a class="btn btn-sm btn-ghost no-magnet" href="platform.html">' + t('تابعها في منصة العملاء', 'Track it in the client platform') + '</a>');
+        : '<a class="btn btn-sm btn-ghost no-magnet" href="platform.html">' + t('تابعها في منصة الصيانة', 'Track it in the maintenance platform') + '</a>');
     this.card.classList.add('on');
   };
 
@@ -256,7 +258,7 @@
     if (ev.key === 'brake') { v.brakes++; this.kpi.alerts++; }
     if (ev.key === 'speed') { v.speeding++; this.kpi.alerts++; }
     if (ev.key === 'smooth') { v.trips++; this.kpi.trips++; v.km += Math.round(rand(6, 30)); }
-    if (ev.key === 'service') this.kpi.alerts++;
+    if (ev.key === 'service') { this.kpi.alerts++; v.nextService = Math.min(v.nextService, 500); }
     if (this.kpi.alerts > 9) this.kpi.alerts -= 3;
     this.log(v, ev);
     this.renderSide();
@@ -271,7 +273,8 @@
         if (v.shopTime <= 0) {
           v.status = 'drive';
           v.score = Math.min(100, v.score + 2);
-          self.log(v, { ar: 'خرجت من الورشة جاهزة', en: 'Left the workshop, ready to go', color: '#c9f04b' });
+          v.nextService = 5000;
+          self.log(v, { ar: 'خرجت من الورشة جاهزة', en: 'Left the workshop, ready to go', color: '#c7e44a' });
           self.renderSide();
           if (v === self.selected) self.renderCard();
         }

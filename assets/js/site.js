@@ -15,14 +15,13 @@
   var NAV = [
     { href: 'index.html', ar: 'الرئيسية', en: 'Home' },
     { href: 'services.html', ar: 'الخدمات', en: 'Services' },
-    { href: 'packages.html', ar: 'الباقات', en: 'Packages' },
-    { href: 'fleet.html', ar: 'عقود الأساطيل', en: 'Fleet contracts' },
     { href: 'nuqati.html', ar: 'نقاطي', en: 'Nuqati' },
-    { href: 'platform.html', ar: 'منصة العملاء', en: 'Client platform' },
-    { href: 'training.html', ar: 'التدريب', en: 'Training' }
+    { href: 'platform.html', ar: 'منصة الصيانة', en: 'Maintenance platform' },
+    { href: 'fleet.html', ar: 'الأساطيل', en: 'Fleets' },
+    { href: 'team.html', ar: 'فريقنا', en: 'Our team' }
   ];
 
-  var LOGO = '<span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 31.5 19.6 9h5L13 31.5H8Z"/><path d="M20.7 31.5 32.3 9h5L25.7 31.5h-5Z"/><path d="M11 35h23"/></svg></span>';
+  var LOGO = '<span class="brand-mark"><img class="brand-logo" src="assets/img/logo-emblem.png" alt="" width="99" height="38"></span>';
   var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
 
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -35,7 +34,7 @@
       return '<a href="' + n.href + '"' + active + ' data-en="' + n.en + '">' + n.ar + '</a>';
     }).join('');
     return '<a class="brand" href="index.html" aria-label="Al-Riadah">' + LOGO +
-      '<span class="brand-copy"><strong data-en="Al-Riadah">حلول الريادة</strong><small>AL-RIADAH · AUTOMOTIVE CARE</small></span></a>' +
+      '<span class="brand-copy"><strong data-en="Al-Riadah">حلول الريادة</strong><small>SOLUTIONS WORKSHOP</small></span></a>' +
       '<nav class="main-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="header-actions">' +
       '<button class="lang-toggle" type="button" id="langToggle">EN</button>' +
@@ -46,17 +45,17 @@
 
   function buildFooter() {
     var y = new Date().getFullYear();
-    return '<div class="container">' +
+    return '<div class="wm" aria-hidden="true"></div><div class="container">' +
       '<div class="footer-grid">' +
-      '<div><a class="brand" href="index.html">' + LOGO + '<span class="brand-copy"><strong data-en="Al-Riadah">حلول الريادة</strong><small>AL-RIADAH · AUTOMOTIVE CARE</small></span></a>' +
+      '<div><a href="index.html" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="Solutions" loading="lazy"></a>' +
       '<p data-en="An automotive service centre in Thuqbah Industrial Area, Al Khobar. Technician expertise, documented digitally.">مركز صيانة سيارات في صناعية الثقبة بالخبر. خبرة الفنيين، موثقة رقمياً.</p></div>' +
       '<div><h4 data-en="Programs">البرامج</h4><ul>' +
-      '<li><a href="packages.html" data-en="Maintenance packages">باقات الصيانة</a></li>' +
-      '<li><a href="fleet.html" data-en="Fleet contracts">عقود الأساطيل</a></li>' +
       '<li><a href="nuqati.html" data-en="Nuqati">نقاطي</a></li>' +
-      '<li><a href="training.html" data-en="Training">التدريب</a></li></ul></div>' +
+      '<li><a href="platform.html" data-en="Maintenance platform">منصة الصيانة</a></li>' +
+      '<li><a href="fleet.html" data-en="Fleet contracts">عقود الأساطيل</a></li>' +
+      '<li><a href="team.html" data-en="Our team">فريقنا</a></li></ul></div>' +
       '<div><h4 data-en="Digital">الخدمات الرقمية</h4><ul>' +
-      '<li><a href="platform.html" data-en="Client platform">منصة العملاء</a></li>' +
+      '<li><a href="services.html" data-en="Services">الخدمات</a></li>' +
       '<li><a href="' + PORTAL_URL + '" target="_blank" rel="noopener" data-en="Client portal login ↗">دخول بوابة العملاء ↗</a></li>' +
       '<li><a href="' + NUQATI_URL + '" target="_blank" rel="noopener" data-en="Nuqati dashboard ↗">لوحة نقاطي ↗</a></li></ul></div>' +
       '<div><h4 data-en="Visit us">زورونا</h4><ul>' +
@@ -64,7 +63,7 @@
       '<li><a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li>' +
       '<li><a href="' + MAP_URL + '" target="_blank" rel="noopener" data-en="Thuqbah Industrial Area, Al Khobar ↗">صناعية الثقبة، الخبر ↗</a></li></ul></div>' +
       '</div>' +
-      '<div class="footer-big" aria-hidden="true">AL-RIADAH</div>' +
+      '<div class="footer-big" aria-hidden="true">SOLUTIONS</div>' +
       '<div class="footer-bottom"><span>© ' + y + ' <span data-en="Al-Riadah Automotive Care">حلول الريادة لصيانة السيارات</span></span>' +
       '<span data-en="Reliable service. Clearer oversight.">صيانة موثوقة. رؤية أوضح.</span></div>' +
       '</div>';
@@ -187,6 +186,30 @@
       a.addEventListener('click', function () { document.body.classList.remove('menu-open'); });
     });
   }
+
+  /* ---------- Goals (home + Nuqati) ---------- */
+  var GOALS = [
+    { ar: 'توفير الوقود', en: 'Save fuel', par: 'قيادة أهدأ وصيانة في وقتها تعني استهلاكاً أقل.', pen: 'Calmer driving and on-time maintenance mean lower fuel use.', ic: '<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2l2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 7h5v4H7z"/>' },
+    { ar: 'زيادة السلامة', en: 'Increase safety', par: 'مركبات سليمة وسائقون واعون على الطريق.', pen: 'Sound vehicles and aware drivers on the road.', ic: '<path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>' },
+    { ar: 'تقليل المخالفات', en: 'Reduce violations', par: 'مؤشرات واضحة تكشف السرعة والسلوك الخاطئ مبكراً.', pen: 'Clear indicators catch speeding and bad habits early.', ic: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>' },
+    { ar: 'تقليل التوتر', en: 'Reduce stress', par: 'كل شيء موثق ومتابع، فلا مفاجآت للسائق ولا للمدير.', pen: 'Everything tracked and documented, so no surprises for drivers or managers.', ic: '<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.3 2.3 2 4 2s3-.7 4-2M9 9.5h.01M15 9.5h.01"/>' },
+    { ar: 'قيادة آمنة', en: 'Drive safe', par: 'عادات قيادة أفضل تُبنى يوماً بعد يوم.', pen: 'Better driving habits, built day after day.', ic: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10h17M12 14v7"/>' }
+  ];
+  function renderGoals() {
+    document.querySelectorAll('[data-goals]').forEach(function (box) {
+      box.innerHTML = GOALS.map(function (g, i) {
+        return '<div class="goal reveal" style="--d:' + (i * 0.08) + 's"><span class="n">0' + (i + 1) + '</span>' +
+          '<div class="gi"><svg class="ring" viewBox="0 0 74 74"><circle class="track" cx="37" cy="37" r="34"/><circle class="fill" cx="37" cy="37" r="34"/></svg>' +
+          '<svg class="ic" viewBox="0 0 24 24">' + g.ic + '</svg></div>' +
+          '<div><h3>' + (lang === 'en' ? g.en : g.ar) + '</h3><p>' + (lang === 'en' ? g.pen : g.par) + '</p></div></div>';
+      }).join('');
+    });
+  }
+  renderGoals();
+  listeners.push(function () {
+    renderGoals();
+    document.querySelectorAll('[data-goals] .goal').forEach(function (g) { g.classList.add('in'); });
+  });
 
   /* ---------- Reveal + counters ---------- */
   function countUp(el) {
