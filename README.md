@@ -11,6 +11,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | File | What it is |
 | --- | --- |
 | `index.html` | Home: hero, the scroll-driven **car journey**, what makes us different, goals, programs, services, team |
+| `simulators.html` | **Maintenance simulator** (service → car → gearbox, common issues, parts, step-by-step job with times) and **bodywork simulator** (click each damaged piece, choose repair / paint / replace) |
 | `services.html` | All eight services, maintenance tips, oil-change calculator, FAQ |
 | `nuqati.html` | Nuqati program with the **live control room** demo, its six features and goals |
 | `platform.html` | The online maintenance platform for clients and companies |
@@ -27,6 +28,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - **Logo:** `assets/img/logo-emblem.png` (header, watermarks, team cards) and `assets/img/logo-full.png` (footer).
 - **Homepage journey:** markup in `index.html` (`.journey`), behaviour in `assets/js/journey.js`.
 - **Nuqati control room:** `assets/js/control-room.js`. Sample drivers on a stylised map; a demo, not live data.
+- **Simulators:** cars, gearboxes and timeline helpers in `assets/js/sim-data.js` (add a car by copying a line); services, issues, parts and step minutes in `assets/js/sim-service.js`; body pieces, actions and hours in `assets/js/sim-body.js`. All figures are indicative and labelled so on the page.
 - **Oil-change calculator:** `assets/js/estimator.js`.
 
 ## Publish with GitHub Pages
