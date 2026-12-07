@@ -15,6 +15,7 @@
   var NAV = [
     { href: 'index.html', ar: 'الرئيسية', en: 'Home' },
     { href: 'services.html', ar: 'الخدمات', en: 'Services' },
+    { href: 'simulators.html', ar: 'المحاكي', en: 'Simulators' },
     { href: 'nuqati.html', ar: 'نقاطي', en: 'Nuqati' },
     { href: 'platform.html', ar: 'منصة الصيانة', en: 'Maintenance platform' },
     { href: 'fleet.html', ar: 'الأساطيل', en: 'Fleets' },
@@ -56,6 +57,7 @@
       '<li><a href="team.html" data-en="Our team">فريقنا</a></li></ul></div>' +
       '<div><h4 data-en="Digital">الخدمات الرقمية</h4><ul>' +
       '<li><a href="services.html" data-en="Services">الخدمات</a></li>' +
+      '<li><a href="simulators.html" data-en="Service &amp; bodywork simulators">محاكي الصيانة والسمكرة</a></li>' +
       '<li><a href="' + PORTAL_URL + '" target="_blank" rel="noopener" data-en="Client portal login ↗">دخول بوابة العملاء ↗</a></li>' +
       '<li><a href="' + NUQATI_URL + '" target="_blank" rel="noopener" data-en="Nuqati dashboard ↗">لوحة نقاطي ↗</a></li></ul></div>' +
       '<div><h4 data-en="Visit us">زورونا</h4><ul>' +

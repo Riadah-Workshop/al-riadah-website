@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>محاكي الصيانة والسمكرة | حلول الريادة · Solutions Workshop</title>
+  <meta name="description" content="اختر الخدمة وسيارتك وشاهد ناقل الحركة والمشاكل الشائعة والقطع وكل خطوة في العمل مع الوقت المتوقع. واختر قطع السمكرة المتضررة قطعة قطعة.">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:image" content="assets/img/workshop-hero.jpg">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="wm" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow reveal" data-en="Service &amp; bodywork simulators">محاكي الصيانة والسمكرة</span>
+        <h1 class="display split-words" style="margin-top:22px" data-en="See your repair <span class='hl'>before it starts.</span>">شاهد إصلاح سيارتك <span class="hl">قبل أن يبدأ.</span></h1>
+        <p class="lede reveal" style="--d:.25s" data-en="Pick a service and your car to see its gearbox, the most common issues, the parts involved and every step from check-in to handover, with the time each one takes. Or click the damaged pieces of your car to plan a body repair.">اختر الخدمة وسيارتك لتشاهد نوع ناقل الحركة والمشاكل الأكثر شيوعاً والقطع المطلوبة وكل خطوة من الاستلام حتى التسليم مع وقت كل خطوة. أو اضغط على القطع المتضررة في سيارتك لتخطط لإصلاح السمكرة.</p>
+        <div class="hero-actions reveal" style="--d:.35s">
+          <a class="btn" href="#service"><span data-en="Maintenance simulator">محاكي الصيانة</span> <span class="arr">↓</span></a>
+          <a class="btn btn-ghost" href="#body"><span data-en="Bodywork simulator">محاكي السمكرة</span> <span class="arr">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAINTENANCE SIMULATOR ============ -->
+    <section class="section" id="service" style="padding-top:0;scroll-margin-top:90px">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal" data-en="Maintenance simulator">محاكي الصيانة</span>
+          <h2 class="h2 split-words" data-en="Choose a service. <span class='hl'>Watch the whole job.</span>">اختر الخدمة. <span class="hl">وشاهد العمل كاملاً.</span></h2>
+        </div>
+        <div class="sim" id="svcSim">
+          <ol class="sim-steps">
+            <li class="on cur"><b>1</b><span data-en="Service">الخدمة</span></li>
+            <li><b>2</b><span data-en="Your car">سيارتك</span></li>
+            <li><b>3</b><span data-en="Your job">رحلة العمل</span></li>
+          </ol>
+          <div class="svc-grid" data-svc-grid></div>
+          <div class="car-pick" data-car>
+            <label><span data-en="Make">الشركة المصنعة</span><select data-make></select></label>
+            <label><span data-en="Model">الطراز</span><select data-model></select></label>
+            <label class="other-only"><span data-en="Your car">سيارتك</span><input type="text" data-other placeholder="Mazda 6 2020" maxlength="60"></label>
+          </div>
+          <div data-out aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BODYWORK SIMULATOR ============ -->
+    <section class="section" id="body" style="padding-top:0;scroll-margin-top:90px">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal" data-en="Bodywork simulator">محاكي السمكرة والدهان</span>
+          <h2 class="h2 split-words" data-en="Click where it hurts. <span class='hl'>Piece by piece.</span>">اضغط مكان الضرر. <span class="hl">قطعة قطعة.</span></h2>
+          <p class="lede reveal" data-en="Choose your car, then click each damaged piece (the hood, each door on its own, bumpers, lights, fenders and more) and pick what you want done.">اختر سيارتك، ثم اضغط على كل قطعة متضررة (الكبوت، كل باب على حدة، الصدامات، الشمعات، الرفارف وغيرها) واختر العمل المطلوب.</p>
+        </div>
+        <div class="sim body-sim" id="bodySim">
+          <div class="body-top">
+            <div class="car-pick" data-car>
+              <label><span data-en="Make">الشركة المصنعة</span><select data-make></select></label>
+              <label><span data-en="Model">الطراز</span><select data-model></select></label>
+              <label class="other-only"><span data-en="Your car">سيارتك</span><input type="text" data-other placeholder="Mazda 6 2020" maxlength="60"></label>
+            </div>
+            <div class="body-opts">
+              <div><small data-en="Body style">شكل السيارة</small>
+                <div class="chips" data-body><button type="button" data-v="sedan" data-en="Sedan">سيدان</button><button type="button" data-v="suv" data-en="SUV">جيب</button><button type="button" data-v="pickup" data-en="Pickup">بيك أب</button><button type="button" data-v="van" data-en="Van">فان</button></div>
+              </div>
+              <div><small data-en="Quick pick: where was the impact?">اختيار سريع: أين كان الحادث؟</small>
+                <div class="chips presets"><button type="button" data-preset="front" data-en="Front">أمامي</button><button type="button" data-preset="rear" data-en="Rear">خلفي</button><button type="button" data-preset="left" data-en="Left side">الجهة اليسرى</button><button type="button" data-preset="right" data-en="Right side">الجهة اليمنى</button><button type="button" data-preset="scratch" data-en="Scratches">خدوش</button><button type="button" data-preset="clear" class="ghost" data-en="Clear">مسح الكل</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="body-main">
+            <div class="body-canvas">
+              <div data-svg></div>
+              <p class="body-hover" data-hover aria-live="polite"></p>
+            </div>
+            <div class="body-side">
+              <div class="sim-card" data-editor></div>
+              <div class="sim-card"><div class="sim-card-h"><span class="eyebrow" data-en="Your selection">اختياراتك</span></div><div data-list></div></div>
+            </div>
+          </div>
+          <div data-plan></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEALER STANDARD ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal" data-en="The dealer standard">معايير الوكالات</span>
+          <h2 class="h2 split-words" data-en="What the best dealers do. <span class='hl'>At workshop speed.</span>">ما تقدمه أفضل الوكالات. <span class="hl">بسرعة الورشة.</span></h2>
+        </div>
+        <div class="grid grid-4 std-grid">
+          <div class="card reveal"><span class="std-n">01</span><h3 data-en="Estimate before you arrive">تقدير قبل وصولك</h3><p data-en="Use the simulators to understand the job, then send it to us on WhatsApp in one tap.">استخدم المحاكي لتفهم العمل، ثم أرسله لنا عبر واتساب بضغطة واحدة.</p></div>
+          <div class="card reveal" style="--d:.08s"><span class="std-n">02</span><h3 data-en="Inspection report you can see">تقرير فحص تراه بعينك</h3><p data-en="Photos of what we find, sorted into urgent, soon and fine, so you decide with the full picture.">صور لما نجده، مرتبة إلى عاجل وقريباً وسليم، لتقرر وأنت ترى الصورة كاملة.</p>
+            <div class="rag"><span class="r" data-en="Urgent">عاجل</span><span class="a" data-en="Soon">قريباً</span><span class="g" data-en="Fine">سليم</span></div></div>
+          <div class="card reveal" style="--d:.16s"><span class="std-n">03</span><h3 data-en="Approve every line">اعتماد كل بند</h3><p data-en="Nothing starts until you approve the quote, line by line, on the maintenance platform or WhatsApp.">لا يبدأ أي عمل قبل اعتمادك لعرض السعر، بنداً بنداً، عبر منصة الصيانة أو واتساب.</p></div>
+          <div class="card reveal" style="--d:.24s"><span class="std-n">04</span><h3 data-en="Collected and returned">نستلم ونسلّم</h3><p data-en="Our tow truck collects the car, and your account manager keeps you updated until handover.">سطحتنا تنقل السيارة، ومدير حسابك يطلعك على كل جديد حتى التسليم.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0"><div class="container"><div class="cta-band reveal"><div class="wm" aria-hidden="true"></div>
+      <h2 class="h2" data-en="Seen enough? Let's book it.">اتضحت الصورة؟ لنحجز موعدك.</h2><p data-en="Send us your car and the service, and we will confirm the exact time and cost after inspection.">أرسل لنا سيارتك والخدمة المطلوبة، ونؤكد لك الوقت والتكلفة بدقة بعد الفحص.</p>
+      <div class="hero-actions"><a class="btn" href="https://wa.me/966550435413" target="_blank" rel="noopener"><span data-en="Message us on WhatsApp">راسلنا عبر واتساب</span> <span class="arr">↗</span></a><a class="btn btn-ghost" href="tel:+966550435413" dir="ltr">+966 55 043 5413</a></div>
+    </div></div></section>
+  </main>
+  <footer class="site-footer"></footer>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/sim-data.js"></script>
+  <script src="assets/js/sim-service.js"></script>
+  <script src="assets/js/sim-body.js"></script>
+</body>
+</html>
