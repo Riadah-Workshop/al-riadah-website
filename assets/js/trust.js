@@ -66,6 +66,12 @@
   var GOOGLE = { rating: null, count: null, url: '' }; // e.g. { rating: 4.9, count: 132, url: 'https://maps.app.goo.gl/…' }
   var REVIEWS = []; // e.g. { name: 'محمد', when: 'قبل شهر', stars: 5, text: '…', lang: 'ar' }
 
+  // Companies we work with (Emad: about 15 so far). Add { name: 'Company', logo: 'assets/img/partners/file.png' }.
+  var PARTNER_COUNT = 15;
+  var PARTNERS = [];
+  // Certificate of thanks. img = path to the scanned certificate, from = company name, text = its key words.
+  var CERT = { img: '', from: '', text: '', textEn: '' };
+
   var MAP_Q = 'ورشة حلول الريادة لصيانة السيارات، صناعية الثقبة، الخبر';
   var MAP_LINK = GOOGLE.url || ('https://maps.google.com/?q=' + encodeURIComponent(MAP_Q));
 
@@ -207,6 +213,62 @@
   document.querySelectorAll('[data-open-badge]').forEach(function (el) {
     function r() { var s = status(); el.className = 'vs-status ' + (s.open ? 'open' : 'closed'); el.innerHTML = '<i></i>' + s.text; }
     R.onLang(r); r();
+  });
+
+  /* ---------- Partners + certificate ---------- */
+  document.querySelectorAll('[data-partners]').forEach(function (box) {
+    function render() {
+      var items = PARTNERS.length ? PARTNERS : Array.apply(null, Array(8)).map(function () { return null; });
+      var logo = function (p) {
+        return p ? '<li class="pt-logo" title="' + esc(p.name) + '">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span>' + esc(p.name) + '</span>') + '</li>'
+          : '<li class="pt-logo pt-empty" aria-hidden="true"><span></span></li>';
+      };
+      var row = items.map(logo).join('');
+      box.innerHTML =
+        '<div class="pt-head"><div class="pt-count" dir="ltr"><b data-count="' + PARTNER_COUNT + '">' + PARTNER_COUNT + '</b><span>+</span></div>' +
+        '<p>' + t('شركة ومؤسسة تثق بنا في صيانة مركباتها وأساطيلها.', 'companies trust us with their vehicles and fleets.') + '</p></div>' +
+        '<div class="pt-marquee"' + (R.reduced ? ' data-still' : '') + '><ul class="pt-track">' + row + row + '</ul></div>' +
+        (PARTNERS.length ? '' : '<p class="rv-wait">' + t('بانتظار أسماء وشعارات الشركات لعرضها هنا.', 'Waiting for the company names and logos to show here.') + '</p>');
+      var c = box.querySelector('[data-count]');
+      if (c && 'IntersectionObserver' in window && !R.reduced) {
+        c.textContent = '0';
+        var pio = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting) return; pio.disconnect();
+          var t0 = null; (function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); c.textContent = Math.round(PARTNER_COUNT * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(performance.now());
+        }, { threshold: 0.4 });
+        pio.observe(c);
+      }
+    }
+    R.onLang(render); render();
+  });
+
+  document.querySelectorAll('[data-cert]').forEach(function (box) {
+    function render() {
+      var has = !!CERT.img;
+      box.innerHTML =
+        '<button type="button" class="ct-frame' + (has ? '' : ' ct-empty') + '"' + (has ? ' data-zoom' : ' disabled') + ' aria-label="' + t('تكبير الشهادة', 'Enlarge the certificate') + '">' +
+        (has ? '<img src="' + esc(CERT.img) + '" alt="' + t('شهادة شكر', 'Certificate of thanks') + (CERT.from ? ' · ' + esc(CERT.from) : '') + '" loading="lazy">'
+          : '<span class="ct-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg><b>' + t('شهادة شكر', 'Certificate of thanks') + '</b><small>' + t('صورة الشهادة تظهر هنا', 'The certificate image appears here') + '</small></span>') +
+        '<i class="ct-shine" aria-hidden="true"></i></button>' +
+        '<div class="ct-body"><span class="eyebrow">' + t('تقدير نعتز به', 'A recognition we are proud of') + '</span>' +
+        '<h3>' + (CERT.from ? t('شهادة شكر من ', 'Certificate of thanks from ') + esc(CERT.from) : t('شهادة شكر من إحدى الشركات التي نخدمها', 'A certificate of thanks from one of the companies we serve')) + '</h3>' +
+        (CERT.text ? '<blockquote dir="auto">' + esc(t(CERT.text, CERT.textEn || CERT.text)) + '</blockquote>' : '<p class="rv-wait">' + t('بانتظار صورة الشهادة ونصها.', 'Waiting for the certificate image and its wording.') + '</p>') + '</div>';
+    }
+    box.addEventListener('pointermove', function (e) {
+      var f = e.target.closest('.ct-frame'); if (!f || R.reduced) return;
+      var r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      f.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg)';
+      f.style.setProperty('--sx', (x + 0.5) * 100 + '%'); f.style.setProperty('--sy', (y + 0.5) * 100 + '%');
+    });
+    box.addEventListener('pointerleave', function () { var f = box.querySelector('.ct-frame'); if (f) f.style.transform = ''; });
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-zoom]')) return;
+      var d = document.createElement('dialog'); d.className = 'ct-lightbox';
+      d.innerHTML = '<img src="' + esc(CERT.img) + '" alt=""><button type="button" aria-label="' + t('إغلاق', 'Close') + '">×</button>';
+      document.body.appendChild(d); d.showModal();
+      d.addEventListener('click', function () { d.close(); d.remove(); });
+    });
+    R.onLang(render); render();
   });
 
   /* ---------- Google reviews ---------- */
