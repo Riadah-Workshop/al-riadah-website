@@ -6,7 +6,7 @@ A static, Arabic-first website for حلول الريادة لصيانة السي
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-## Pages
+## Pages 
 
 | File | What it is |
 | --- | --- |
