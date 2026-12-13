@@ -12,13 +12,16 @@
   var NUQATI_URL = 'https://nuqati.al-riadah.sa/';
   var MAP_URL = 'https://maps.google.com/?q=%D9%88%D8%B1%D8%B4%D8%A9+%D8%AD%D9%84%D9%88%D9%84+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%AF%D8%A9+%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA';
 
+  // Simpler menu: four items, with the three business programs grouped under "For companies"
   var NAV = [
     { href: 'index.html', ar: 'الرئيسية', en: 'Home' },
     { href: 'services.html', ar: 'الخدمات', en: 'Services' },
-    { href: 'simulators.html', ar: 'المحاكي', en: 'Simulators' },
-    { href: 'nuqati.html', ar: 'نقاطي', en: 'Nuqati' },
-    { href: 'platform.html', ar: 'منصة الصيانة', en: 'Maintenance platform' },
-    { href: 'fleet.html', ar: 'الأساطيل', en: 'Fleets' },
+    { href: 'simulators.html', ar: 'خطط لإصلاحك', en: 'Plan your repair' },
+    { ar: 'للشركات', en: 'For companies', group: [
+      { href: 'fleet.html', ar: 'عقود الأساطيل', en: 'Fleet contracts', sar: 'خصومات حتى 30٪ ومدير حساب', sen: 'Up to 30% off and an account manager' },
+      { href: 'nuqati.html', ar: 'نقاطي', en: 'Nuqati', sar: 'تتبع الأسطول وسلوك القيادة', sen: 'Fleet tracking and driver behaviour' },
+      { href: 'platform.html', ar: 'منصة الصيانة', en: 'Maintenance platform', sar: 'سجل وصور وفواتير كل مركبة', sen: 'History, photos and invoices per vehicle' }
+    ] },
     { href: 'team.html', ar: 'فريقنا', en: 'Our team' }
   ];
 
@@ -31,6 +34,14 @@
   /* ---------- Shared chrome ---------- */
   function buildHeader() {
     var links = NAV.map(function (n) {
+      if (n.group) {
+        var inGroup = n.group.some(function (g) { return g.href === page; });
+        return '<div class="nav-group' + (inGroup ? ' active' : '') + '"><button type="button" class="nav-group-btn" aria-expanded="false"><span data-en="' + n.en + '">' + n.ar + '</span> <i aria-hidden="true"></i></button>' +
+          '<div class="nav-drop">' + n.group.map(function (g) {
+            var a = g.href === page ? ' class="active" aria-current="page"' : '';
+            return '<a href="' + g.href + '"' + a + '><b data-en="' + g.en + '">' + g.ar + '</b><small data-en="' + g.sen + '">' + g.sar + '</small></a>';
+          }).join('') + '</div></div>';
+      }
       var active = n.href === page ? ' class="active" aria-current="page"' : '';
       return '<a href="' + n.href + '"' + active + ' data-en="' + n.en + '">' + n.ar + '</a>';
     }).join('');
@@ -39,9 +50,9 @@
       '<nav class="main-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="header-actions">' +
       '<button class="lang-toggle" type="button" id="langToggle">EN</button>' +
-      '<a class="btn btn-sm header-cta" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" data-en="Book a service">احجز خدمة</a>' +
+      '<a class="btn btn-sm header-cta no-magnet" href="https://wa.me/' + WHATSAPP + '" data-book data-en="Book in 3 steps">احجز في 3 خطوات</a>' +
       '<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>' +
-      '</div>';
+      '</div><div class="scroll-progress" aria-hidden="true"></div>';
   }
 
   function buildFooter() {
@@ -84,6 +95,16 @@
   fab.setAttribute('aria-label', 'WhatsApp');
   fab.innerHTML = WA_ICON + '<span data-en="Chat on WhatsApp">تواصل عبر واتساب</span>';
   document.body.appendChild(fab);
+
+  // Phone: one bar with the three things visitors come for
+  var bar = document.createElement('nav');
+  bar.className = 'action-bar';
+  bar.setAttribute('aria-label', 'Quick actions');
+  bar.innerHTML =
+    '<a href="tel:+' + WHATSAPP + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span data-en="Call">اتصل</span></a>' +
+    '<a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" class="ab-wa">' + WA_ICON + '<span data-en="WhatsApp">واتساب</span></a>' +
+    '<a href="#book" data-book class="ab-book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Book">احجز</span></a>';
+  document.body.appendChild(bar);
 
   /* ---------- Language ---------- */
   var listeners = [];
@@ -263,6 +284,62 @@
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
   }
+
+  /* ---------- "For companies" menu ---------- */
+  document.addEventListener('click', function (e) {
+    var gb = e.target.closest('.nav-group-btn');
+    document.querySelectorAll('.nav-group.open').forEach(function (g) {
+      if (!gb || g !== gb.parentNode) { g.classList.remove('open'); g.firstChild.setAttribute('aria-expanded', 'false'); }
+    });
+    if (gb) {
+      var open = gb.parentNode.classList.toggle('open');
+      gb.setAttribute('aria-expanded', String(open));
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.nav-group.open').forEach(function (g) { g.classList.remove('open'); });
+  });
+
+  /* ---------- Tabs ([data-tabs] > .tabs button[data-tab] + [data-panel]) ---------- */
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = box.querySelectorAll('.tabs button');
+    var ink = box.querySelector('.tabs .ink');
+    function show(id) {
+      btns.forEach(function (b) {
+        var on = b.dataset.tab === id;
+        b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+        if (on && ink) { ink.style.width = b.offsetWidth + 'px'; ink.style.transform = 'translateX(' + (b.offsetLeft) + 'px)'; }
+      });
+      box.querySelectorAll('[data-panel]').forEach(function (p) {
+        var on = p.dataset.panel === id;
+        p.hidden = !on;
+        if (on) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); }
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
+    var first = btns[0] && btns[0].dataset.tab;
+    window.addEventListener('resize', function () { var on = box.querySelector('.tabs button.on'); if (on) show(on.dataset.tab); });
+    listeners.push(function () { var on = box.querySelector('.tabs button.on'); setTimeout(function () { if (on) show(on.dataset.tab); }, 30); });
+    if (first) show(first);
+    var refresh = function () { var on = box.querySelector('.tabs button.on'); if (on) show(on.dataset.tab); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    var tabsEl = box.querySelector('.tabs');
+    if (tabsEl && window.ResizeObserver) new ResizeObserver(function () { var on = box.querySelector('.tabs button.on'); var ink2 = box.querySelector('.tabs .ink'); if (on && ink2) { ink2.style.width = on.offsetWidth + 'px'; ink2.style.transform = 'translateX(' + on.offsetLeft + 'px)'; } }).observe(tabsEl);
+  });
+
+  /* ---------- Scroll progress (fallback where CSS scroll timelines are missing) ---------- */
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+    var sp = document.querySelector('.scroll-progress');
+    if (sp) window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      sp.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    }, { passive: true });
+  }
+
+  /* ---------- Booking sheet + soundtrack ---------- */
+  ['assets/js/book.js', 'assets/js/sound.js'].forEach(function (src) {
+    var sc = document.createElement('script'); sc.src = src; sc.async = false; document.body.appendChild(sc);
+  });
 
   /* ---------- Expandable package cards ---------- */
   document.addEventListener('click', function (e) {

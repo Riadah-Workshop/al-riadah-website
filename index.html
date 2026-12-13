@@ -20,7 +20,7 @@
 
   <main>
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-mood="home">
       <div class="hero-media"><img src="assets/img/workshop-hero.jpg" alt="" fetchpriority="high"></div>
       <div class="hero-scan" aria-hidden="true"></div>
       <div class="wm" aria-hidden="true"></div>
@@ -29,9 +29,19 @@
         <h1 class="display split-words" data-en="Vehicle care. <span class='hl'>Every step clear.</span>">صيانة تعرفك <span class="hl">على كل خطوة.</span></h1>
         <p class="lede reveal" style="--d:.3s" data-en="From diagnosis to handover, every job is photographed, explained and approved by you. For individuals, companies and fleets, with Nuqati and our online maintenance platform keeping you in control.">من التشخيص إلى التسليم، كل عمل نصوّره ونشرحه وننتظر موافقتك عليه. للأفراد والشركات والأساطيل، مع نقاطي ومنصة الصيانة الإلكترونية لتبقى في الصورة.</p>
         <div class="hero-meta reveal" style="--d:.45s">
-          <div class="hero-actions">
-            <a class="btn" href="#journey"><span data-en="See how it works">شاهد كيف نعمل</span> <span class="arr">↓</span></a>
-            <a class="btn btn-ghost" href="simulators.html"><span data-en="Try the service simulator">جرّب محاكي الصيانة</span> <span class="arr">↗</span></a>
+          <div class="intents" role="group" aria-label="What brings you here?" data-en-aria="What brings you here?">
+            <button type="button" class="intent" data-book>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+              <span><b data-en="My car needs work">سيارتي تحتاج صيانة</b><small data-en="Book in 3 steps">احجز في 3 خطوات</small></span>
+            </button>
+            <a class="intent" href="simulators.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+              <span><b data-en="See the job before you come">شاهد العمل قبل أن تصل</b><small data-en="Parts, steps and time">القطع والخطوات والوقت</small></span>
+            </a>
+            <a class="intent" href="fleet.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5h10l2 5v4H3z"/><circle cx="7" cy="17" r="1.5"/><circle cx="13" cy="17" r="1.5"/><path d="M17 9h2l2 4v3h-2"/></svg>
+              <span><b data-en="I manage a company fleet">أدير أسطول شركة</b><small data-en="Contracts, Nuqati, portal">عقود، نقاطي، بوابة</small></span>
+            </a>
           </div>
           <div class="hero-badges">
             <div><strong>6</strong><small data-en="month engine warranty">أشهر ضمان على توضيب المحرك</small></div>
@@ -51,7 +61,7 @@
     </div>
 
     <!-- ============ SIGNATURE: THE JOURNEY ============ -->
-    <section class="journey" id="journey" aria-label="Your car's journey through the workshop">
+    <section class="journey" id="journey" data-mood="journey" aria-label="Your car's journey through the workshop">
       <div class="journey-sticky">
         <div class="journey-top">
           <div>
@@ -246,39 +256,8 @@
       </div>
     </section>
 
-    <!-- ============ SIMULATORS TEASER ============ -->
-    <section class="section" style="padding-bottom:0">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal" data-en="New · Try it yourself">جديد · جرّبها بنفسك</span>
-          <h2 class="h2 split-words" data-en="Plan your repair <span class='hl'>before you arrive.</span>">خطط لإصلاح سيارتك <span class="hl">قبل أن تصل.</span></h2>
-          <p class="lede reveal" data-en="Like the online tools of leading dealers and body shops: pick the service and your car, and see the parts, every step and the time it takes.">مثل أدوات أفضل الوكالات ومراكز السمكرة عالمياً: اختر الخدمة وسيارتك، وشاهد القطع وكل خطوة والوقت الذي تستغرقه.</p>
-        </div>
-        <div class="sim-teaser">
-          <a class="card reveal" href="simulators.html#service">
-            <div>
-              <span class="eyebrow" data-en="Maintenance simulator">محاكي الصيانة</span>
-              <h3 class="h3" style="margin-top:14px" data-en="A/C, suspension, engine, gearbox, tune-up">تكييف، تعليق، محرك، قير، تون أب</h3>
-              <p data-en="Your car's gearbox, the most common issues, the spare parts and a step-by-step job from check-in to handover.">ناقل حركة سيارتك، المشاكل الأكثر شيوعاً، قطع الغيار، وخطوات العمل من الاستلام حتى التسليم.</p>
-            </div>
-            <div class="mini-bar" aria-hidden="true"><i style="flex:1;background:#8c9aab"></i><i style="flex:2;background:#5ee0ff"></i><i style="flex:4;background:#ffb547"></i><i style="flex:3;background:#ff7a59"></i><i style="flex:4;background:#c7e44a"></i><i style="flex:2;background:#7ee0a6"></i><i style="flex:1;background:#eef1ec"></i></div>
-            <div class="go"><span class="link" data-en="Start the simulator ↗">ابدأ المحاكاة ↗</span></div>
-          </a>
-          <a class="card reveal" style="--d:.1s" href="simulators.html#body">
-            <svg class="mini-car" viewBox="0 0 120 200" aria-hidden="true"><path d="M20 10h80q10 0 10 10v160q0 10-10 10H20q-10 0-10-10V20q0-10 10-10z"/><path class="hot" d="M22 14h76v18H22z"/><path d="M28 36h64l2 44H26z"/><path class="hot2" d="M10 84h14v40H10z"/><path d="M30 88h60v60H30z"/></svg>
-            <div>
-              <span class="eyebrow" data-en="Bodywork simulator">محاكي السمكرة</span>
-              <h3 class="h3" style="margin-top:14px;max-width:16ch" data-en="Click each damaged piece">اضغط على كل قطعة متضررة</h3>
-              <p data-en="Hood, each door, bumpers, lights, fenders, mirrors, glass and wheels. Choose repair, paint or replace and see the plan.">الكبوت، كل باب، الصدامات، الشمعات، الرفارف، المرايات، الزجاج والجنوط. اختر سمكرة أو دهان أو تغيير وشاهد الخطة.</p>
-            </div>
-            <div class="go"><span class="link" data-en="Plan a body repair ↗">خطط لإصلاح السمكرة ↗</span></div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ WHAT MAKES US DIFFERENT ============ -->
-    <section class="section">
+    <section class="section" data-mood="home">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow reveal" data-en="Why Al-Riadah">لماذا الريادة</span>
@@ -317,27 +296,23 @@
       </div>
     </section>
 
-    <!-- ============ GOALS ============ -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
+    <!-- ============ WHAT WE DO (one section, two audiences) ============ -->
+    <section class="section" style="padding-top:0" data-mood="services">
+      <div class="container" data-tabs>
         <div class="section-head">
-          <span class="eyebrow reveal" data-en="Our goals">أهدافنا</span>
-          <h2 class="h2 split-words" data-en="Better driving, <span class='hl'>measured every day.</span>">قيادة أفضل، <span class="hl">نقيسها كل يوم.</span></h2>
-          <p class="lede reveal" data-en="Through Nuqati and our workshop, everything we build works toward five goals for you and your drivers.">عبر نقاطي وورشتنا، كل ما نبنيه يخدم خمسة أهداف لك ولسائقيك.</p>
+          <span class="eyebrow reveal" data-en="What we do">ماذا نقدم</span>
+          <h2 class="h2 split-words" data-en="Complete care. <span class='hl'>Start to finish.</span>">رعاية متكاملة. <span class="hl">من البداية للنهاية.</span></h2>
         </div>
-        <div class="goals" data-goals></div>
-      </div>
-    </section>
-
-    <!-- ============ PROGRAMS ============ -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal" data-en="Our programs">برامجنا</span>
-          <h2 class="h2 split-words" data-en="One workshop. <span class='hl'>A complete ecosystem.</span>">ورشة واحدة. <span class="hl">منظومة متكاملة.</span></h2>
+        <div class="tabs reveal" role="tablist">
+          <span class="ink" aria-hidden="true"></span>
+          <button type="button" role="tab" data-tab="you" data-en="For you and your car">لك ولسيارتك</button>
+          <button type="button" role="tab" data-tab="biz" data-en="For companies and fleets">للشركات والأساطيل</button>
         </div>
-        <div class="programs">
-          <a class="card program big reveal" href="nuqati.html">
+        <div data-panel="you" class="tab-panel"><div class="svc-tiles"><a class="svc-tile" href="services.html#mechanical" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h2V8h4V6h4v2h3l2 3v5h-2v2h-4l-2-2H8v-2H6v-4H4z"/></svg><h3 data-en="Mechanical &amp; engines">الميكانيكا والمحركات</h3><p data-en="Engine and transmission diagnosis and repair, suspension, and engine overhauls.">تشخيص وإصلاح المحركات وناقل الحركة، التعليق، وتوضيب المحركات.</p></a><a class="svc-tile" href="services.html#electrical" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3 data-en="Auto electrics">كهرباء السيارات</h3><p data-en="Electrical and electronic faults, alternators, starters and sensors.">الأعطال الكهربائية والإلكترونية، المولد، السلف والحساسات.</p></a><a class="svc-tile" href="services.html#ac" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg><h3 data-en="A/C service">التكييف</h3><p data-en="A/C diagnosis and programming, compressor service and refrigerant recharge.">فحص وبرمجة التكييف، صيانة الكمبروسر، وشحن الفريون.</p></a><a class="svc-tile" href="services.html#programming" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3 data-en="Diagnostics &amp; programming">الفحص والبرمجة</h3><p data-en="Computer fault scanning and module programming.">فحص الأعطال بالكمبيوتر وبرمجة الأنظمة.</p></a><a class="svc-tile" href="services.html#body" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5h10l2 5v4H3z"/><circle cx="7" cy="17" r="1.5"/><circle cx="13" cy="17" r="1.5"/></svg><h3 data-en="Body &amp; paint">السمكرة والبوية</h3><p data-en="Bodywork repair and paint.">إصلاح الهيكل والدهان.</p></a><a class="svc-tile" href="services.html#preventive" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-en="Preventive maintenance">الصيانة الوقائية</h3><p data-en="Oil and filters, brakes, tyres and full inspections on schedule.">زيت وفلاتر، مكابح، إطارات، وفحص شامل حسب الجدول.</p></a><a class="svc-tile" href="services.html#brakes" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v4M21 12h-4"/></svg><h3 data-en="Brakes, suspension &amp; exhaust">المكابح والتعليق والعادم</h3><p data-en="Pads, discs, suspension parts, catalytic converter and injector cleaning.">الفحمات والأقراص وقطع التعليق، دبة البيئة وتنظيف البخاخات.</p></a><a class="svc-tile" href="services.html#parts" style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><h3 data-en="New &amp; used spare parts">قطع غيار جديدة ومستعملة</h3><p data-en="We source quality parts for you, with a 6-month warranty on engine overhauls.">نوفر لك قطعاً بجودة موثوقة، مع ضمان 6 أشهر على توضيب المحرك.</p></a></div>
+          <p style="margin-top:22px"><a class="link" href="services.html"><span data-en="All services, tips and the oil-change calculator">كل الخدمات والنصائح وحاسبة تغيير الزيت</span> ↗</a></p></div>
+        <div data-panel="biz" class="tab-panel" hidden>
+          <div class="programs">
+          <a class="card program big" href="nuqati.html">
             <svg class="art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="20"/><path d="M50 2v96M2 50h96"/></svg>
             <span class="tag" data-en="Program 01 · For fleets">البرنامج 01 · للأساطيل</span>
             <div>
@@ -349,7 +324,7 @@
             </div>
             <div class="go"><span data-en="Explore Nuqati">اكتشف نقاطي</span><b>↗</b></div>
           </a>
-          <a class="card program big reveal" style="--d:.1s" href="platform.html">
+          <a class="card program big" style="--d:.1s" href="platform.html">
             <svg class="art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><rect x="28" y="4" width="44" height="92" rx="10"/><path d="M38 24h24M38 34h24M38 44h14"/></svg>
             <span class="tag" data-en="Program 02 · For clients &amp; companies">البرنامج 02 · للعملاء والشركات</span>
             <div>
@@ -359,12 +334,12 @@
             </div>
             <div class="go"><span data-en="See the platform">تعرّف على المنصة</span><b>↗</b></div>
           </a>
-          <a class="card program big reveal" href="fleet.html">
+          <a class="card program big" href="fleet.html">
             <span class="tag" data-en="For businesses">للشركات</span>
             <div><h3 class="h3" data-en="Fleet contracts">عقود الأساطيل</h3><p data-en="Discounts up to 30%, an account manager, tow truck service and monthly reports.">خصومات تصل إلى 30٪، مدير حساب، خدمة السطحة، وتقارير شهرية.</p></div>
             <div class="go"><span data-en="Fleet solutions">حلول الأساطيل</span><b>↗</b></div>
           </a>
-          <a class="card program big reveal" style="--d:.1s" href="services.html">
+          <a class="card program big" style="--d:.1s" href="services.html">
             <span class="tag" data-en="In the workshop">داخل الورشة</span>
             <div><h3 class="h3" data-en="Workshop services">خدمات الورشة</h3><p data-en="Mechanical, electrical, A/C, programming, body and paint, with new and used parts.">ميكانيك، كهرباء، تكييف، برمجة، سمكرة وبوية، مع قطع جديدة ومستعملة.</p></div>
             <div class="go"><span data-en="All services">كل الخدمات</span><b>↗</b></div>
@@ -373,28 +348,39 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section" style="padding-top:0">
+    <!-- ============ SIMULATORS TEASER ============ -->
+    <section class="section" style="padding-top:0" data-mood="sim">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow reveal" data-en="What we do">خدماتنا</span>
-          <h2 class="h2 split-words" data-en="Complete care. <span class='hl'>Start to finish.</span>">رعاية متكاملة. <span class="hl">من البداية للنهاية.</span></h2>
+          <span class="eyebrow reveal" data-en="New · Try it yourself">جديد · جرّبها بنفسك</span>
+          <h2 class="h2 split-words" data-en="Plan your repair <span class='hl'>before you arrive.</span>">خطط لإصلاح سيارتك <span class="hl">قبل أن تصل.</span></h2>
+          <p class="lede reveal" data-en="Like the online tools of leading dealers and body shops: pick the service and your car, and see the parts, every step and the time it takes.">مثل أدوات أفضل الوكالات ومراكز السمكرة عالمياً: اختر الخدمة وسيارتك، وشاهد القطع وكل خطوة والوقت الذي تستغرقه.</p>
         </div>
-        <div class="svc-list">
-          <a class="svc-row reveal" href="services.html#mechanical"><span class="num">01</span><h3 data-en="Mechanical &amp; engines">الميكانيكا والمحركات</h3><p data-en="Engine and transmission diagnosis and repair, suspension, and engine overhauls.">تشخيص وإصلاح المحركات وناقل الحركة، التعليق، وتوضيب المحركات.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#electrical"><span class="num">02</span><h3 data-en="Auto electrics">كهرباء السيارات</h3><p data-en="Electrical and electronic faults, alternators, starters and sensors.">الأعطال الكهربائية والإلكترونية، المولد، السلف والحساسات.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#ac"><span class="num">03</span><h3 data-en="A/C service">التكييف</h3><p data-en="A/C diagnosis and programming, compressor service and refrigerant recharge.">فحص وبرمجة التكييف، صيانة الكمبروسر، وشحن الفريون.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#programming"><span class="num">04</span><h3 data-en="Diagnostics &amp; programming">الفحص والبرمجة</h3><p data-en="Computer fault scanning and module programming.">فحص الأعطال بالكمبيوتر وبرمجة الأنظمة.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#body"><span class="num">05</span><h3 data-en="Body &amp; paint">السمكرة والبوية</h3><p data-en="Bodywork repair and paint.">إصلاح الهيكل والدهان.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#preventive"><span class="num">06</span><h3 data-en="Preventive maintenance">الصيانة الوقائية</h3><p data-en="Oil and filters, brakes, tyres and full inspections on schedule.">زيت وفلاتر، مكابح، إطارات، وفحص شامل حسب الجدول.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#brakes"><span class="num">07</span><h3 data-en="Brakes, suspension &amp; exhaust">المكابح والتعليق والعادم</h3><p data-en="Pads, discs, suspension parts, catalytic converter and injector cleaning.">الفحمات والأقراص وقطع التعليق، دبة البيئة وتنظيف البخاخات.</p><span class="arr">↗</span></a>
-          <a class="svc-row reveal" href="services.html#parts"><span class="num">08</span><h3 data-en="New &amp; used spare parts">قطع غيار جديدة ومستعملة</h3><p data-en="We source quality parts for you, with a 6-month warranty on engine overhauls.">نوفر لك قطعاً بجودة موثوقة، مع ضمان 6 أشهر على توضيب المحرك.</p><span class="arr">↗</span></a>
+        <div class="sim-teaser">
+          <a class="card reveal" href="simulators.html#service">
+            <div>
+              <span class="eyebrow" data-en="Maintenance simulator">محاكي الصيانة</span>
+              <h3 class="h3" style="margin-top:14px" data-en="A/C, suspension, engine, gearbox, tune-up">تكييف، تعليق، محرك، قير، تون أب</h3>
+              <p data-en="Your car's gearbox, the most common issues, the spare parts and a step-by-step job from check-in to handover.">ناقل حركة سيارتك، المشاكل الأكثر شيوعاً، قطع الغيار، وخطوات العمل من الاستلام حتى التسليم.</p>
+            </div>
+            <div class="mini-bar" aria-hidden="true"><i style="flex:1;background:#8c9aab"></i><i style="flex:2;background:#5ee0ff"></i><i style="flex:4;background:#ffb547"></i><i style="flex:3;background:#ff7a59"></i><i style="flex:4;background:#c7e44a"></i><i style="flex:2;background:#7ee0a6"></i><i style="flex:1;background:#eef1ec"></i></div>
+            <div class="go"><span class="link" data-en="Start the simulator ↗">ابدأ المحاكاة ↗</span></div>
+          </a>
+          <a class="card reveal" style="--d:.1s" href="simulators.html#body">
+            <svg class="mini-car" viewBox="0 0 120 200" aria-hidden="true"><path d="M20 10h80q10 0 10 10v160q0 10-10 10H20q-10 0-10-10V20q0-10 10-10z"/><path class="hot" d="M22 14h76v18H22z"/><path d="M28 36h64l2 44H26z"/><path class="hot2" d="M10 84h14v40H10z"/><path d="M30 88h60v60H30z"/></svg>
+            <div>
+              <span class="eyebrow" data-en="Bodywork simulator">محاكي السمكرة</span>
+              <h3 class="h3" style="margin-top:14px;max-width:16ch" data-en="Click each damaged piece">اضغط على كل قطعة متضررة</h3>
+              <p data-en="Hood, each door, bumpers, lights, fenders, mirrors, glass and wheels. Choose repair, paint or replace and see the plan.">الكبوت، كل باب، الصدامات، الشمعات، الرفارف، المرايات، الزجاج والجنوط. اختر سمكرة أو دهان أو تغيير وشاهد الخطة.</p>
+            </div>
+            <div class="go"><span class="link" data-en="Plan a body repair ↗">خطط لإصلاح السمكرة ↗</span></div>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:0" data-mood="team">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow reveal" data-en="Our team">فريقنا</span>
@@ -405,14 +391,15 @@
       </div>
     </section>
     <!-- ============ CTA ============ -->
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:0" data-mood="home">
       <div class="container">
         <div class="cta-band reveal">
           <div class="wm" aria-hidden="true"></div>
           <h2 class="h2" data-en="Your car deserves a workshop you can see into.">سيارتك تستحق ورشة ترى كل ما يحدث فيها.</h2>
-          <p data-en="Tell us about your vehicle or fleet on WhatsApp and our team will take it from there.">أخبرنا عن مركبتك أو أسطولك عبر واتساب، وفريقنا يتولى الباقي.</p>
+          <p data-en="Three quick questions and your booking is ready on WhatsApp. Our team takes it from there.">ثلاثة أسئلة سريعة وحجزك جاهز على واتساب، وفريقنا يتولى الباقي.</p>
           <div class="hero-actions">
-            <a class="btn" href="https://wa.me/966550435413" target="_blank" rel="noopener"><span data-en="Message us on WhatsApp">راسلنا عبر واتساب</span> <span class="arr">↗</span></a>
+            <a class="btn" href="https://wa.me/966550435413" data-book><span data-en="Book in 3 steps">احجز في 3 خطوات</span> <span class="arr">↗</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/966550435413" target="_blank" rel="noopener"><span data-en="WhatsApp">واتساب</span></a>
             <a class="btn btn-ghost" href="tel:+966550435413" dir="ltr">+966 55 043 5413</a>
           </div>
         </div>
