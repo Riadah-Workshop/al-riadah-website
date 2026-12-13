@@ -74,7 +74,10 @@
       '<div><h4 data-en="Visit us">زورونا</h4><ul>' +
       '<li><a href="tel:+' + WHATSAPP + '" dir="ltr">' + PHONE + '</a></li>' +
       '<li><a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li>' +
-      '<li><a href="' + MAP_URL + '" target="_blank" rel="noopener" data-en="Thuqbah Industrial Area, Al Khobar ↗">صناعية الثقبة، الخبر ↗</a></li></ul></div>' +
+      '<li><a href="' + MAP_URL + '" target="_blank" rel="noopener" data-en="Thuqbah Industrial Area, Al Khobar ↗">صناعية الثقبة، الخبر ↗</a></li>' +
+      '<li><a href="index.html#visit" data-en="Opening hours">أوقات العمل</a></li>' +
+      '<li><a href="services.html#prices" data-en="Prices">الأسعار</a></li>' +
+      '<li><a href="services.html#warranty" data-en="12-month warranty">ضمان 12 شهراً</a></li></ul></div>' +
       '</div>' +
       '<div class="footer-big" aria-hidden="true">SOLUTIONS</div>' +
       '<div class="footer-bottom"><span>© ' + y + ' <span data-en="Al-Riadah Automotive Care">حلول الريادة لصيانة السيارات</span></span>' +
@@ -337,7 +340,7 @@
   }
 
   /* ---------- Booking sheet + soundtrack ---------- */
-  ['assets/js/book.js', 'assets/js/sound.js'].forEach(function (src) {
+  ['assets/js/trust.js', 'assets/js/book.js', 'assets/js/sound.js'].forEach(function (src) {
     var sc = document.createElement('script'); sc.src = src; sc.async = false; document.body.appendChild(sc);
   });
 
