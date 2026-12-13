@@ -106,7 +106,7 @@
 
     engine: {
       name: L('توضيب المحرك', 'Engine overhaul'),
-      sub: L('فك كامل، مكينة، قياس، تجميع، ضمان 12 شهراً', 'Full teardown, machining, rebuild, 12-month warranty'),
+      sub: L('فك كامل، مكينة، قياس، تجميع، ضمان 6 أشهر', 'Full teardown, machining, rebuild, 6-month warranty'),
       icon: '<path d="M4 10h2V8h4V6h4v2h3l2 3v5h-2v2h-4l-2-2H8v-2H6v-4H4z"/>',
       build: function (c) {
         var f = S.SIZE_F[c.size] * (CYL_F[c.cyl] || 1);
@@ -145,7 +145,7 @@
             st('asm', Math.round(240 * f), 'تركيب المحرك وتوصيل كل الأنظمة', 'Install the engine and reconnect everything'),
             st('tst', 60, 'تعبئة السوائل وتحضير الزيت وأول تشغيل وفحص التسريب', 'Fill fluids, prime oil, first start, leak check'),
             st('tst', 90, 'تشغيل تمهيدي، مسح بالكمبيوتر، تجربة طريق', 'Run-in, scan-tool checks, road test'),
-            st('del', 20, 'تسليم مع بطاقة ضمان 12 شهراً وإرشادات الرنّة الأولى', 'Handover with a 12-month warranty card and run-in advice')
+            st('del', 20, 'تسليم مع بطاقة ضمان 6 أشهر وإرشادات الرنّة الأولى', 'Handover with a 6-month warranty card and run-in advice')
           ]
         };
       }

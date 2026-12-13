@@ -43,13 +43,14 @@
     { id: 'body', ar: 'سمكرة ودهان', en: 'Body & paint' }
   ];
 
-  // Proposed terms, awaiting Emad's confirmation (km limit, used-parts period)
+  // Confirmed by Emad 13 Dec 2026: 6 months on our work. m = months (null = per manufacturer / per invoice)
+  var WARRANTY_MONTHS = 6;
   var WARRANTY = [
-    { m: 12, ar: 'كل أعمال الصيانة والإصلاح', en: 'All service and repair work', par: 'ضمان على جودة العمل نفسه: إذا ظهر خلل بسبب عملنا نصلحه مجاناً.', pen: 'Covers the workmanship itself: if a fault comes from our work, we fix it free.' },
-    { m: 12, ar: 'توضيب المحرك والقير', en: 'Engine and gearbox overhauls', par: 'يشمل العمل والقطع التي ركّبناها داخل المحرك أو القير.', pen: 'Covers the work and the internal parts we fitted.' },
-    { m: 12, ar: 'الدهان والسمكرة', en: 'Paint and bodywork', par: 'ضد التقشر وتغير اللون والفقاعات في الدهان الذي قمنا به.', pen: 'Against peeling, fading and bubbling of the paint we applied.' },
-    { m: 12, ar: 'قطع الغيار الجديدة', en: 'New spare parts', par: 'حسب ضمان الوكيل أو المصنّع، ونتولى المطالبة عنك.', pen: 'Per the dealer or manufacturer warranty, and we handle the claim for you.' },
-    { m: 3, ar: 'قطع الغيار المستعملة', en: 'Used spare parts', par: 'مفحوصة قبل التركيب، مع ضمان تشغيل.', pen: 'Tested before fitting, with a working guarantee.' }
+    { m: 6, ar: 'كل أعمال الصيانة والإصلاح', en: 'All service and repair work', par: 'ضمان على جودة العمل نفسه: إذا ظهر خلل بسبب عملنا نصلحه مجاناً.', pen: 'Covers the workmanship itself: if a fault comes from our work, we fix it free.' },
+    { m: 6, ar: 'توضيب المحرك والقير', en: 'Engine and gearbox overhauls', par: 'يشمل العمل والقطع التي ركّبناها داخل المحرك أو القير.', pen: 'Covers the work and the internal parts we fitted.' },
+    { m: 6, ar: 'الدهان والسمكرة', en: 'Paint and bodywork', par: 'ضد التقشر وتغير اللون والفقاعات في الدهان الذي قمنا به.', pen: 'Against peeling, fading and bubbling of the paint we applied.' },
+    { m: null, ar: 'قطع الغيار الجديدة', en: 'New spare parts', par: 'حسب ضمان الوكيل أو المصنّع، ونتولى المطالبة عنك.', pen: 'Per the dealer or manufacturer warranty, and we handle the claim for you.' },
+    { m: null, ar: 'قطع الغيار المستعملة', en: 'Used spare parts', par: 'مفحوصة قبل التركيب، ومدة ضمانها مكتوبة في الفاتورة.', pen: 'Tested before fitting, with the warranty period written on the invoice.' }
   ];
   var WARRANTY_NOTES = {
     yes: [['تحتفظ بالفاتورة وتصلنا خلال مدة الضمان', 'Keep your invoice and come back within the period'], ['نفحص السيارة خلال 24 ساعة ونقرر بشفافية', 'We inspect within 24 hours and decide openly'], ['الإصلاح المشمول بالضمان بدون أي تكلفة', 'Covered repairs cost you nothing']],
@@ -65,12 +66,6 @@
   // Real Google data goes here
   var GOOGLE = { rating: null, count: null, url: '' }; // e.g. { rating: 4.9, count: 132, url: 'https://maps.app.goo.gl/…' }
   var REVIEWS = []; // e.g. { name: 'محمد', when: 'قبل شهر', stars: 5, text: '…', lang: 'ar' }
-
-  // Companies we work with (Emad: about 15 so far). Add { name: 'Company', logo: 'assets/img/partners/file.png' }.
-  var PARTNER_COUNT = 15;
-  var PARTNERS = [];
-  // Certificate of thanks. img = path to the scanned certificate, from = company name, text = its key words.
-  var CERT = { img: '', from: '', text: '', textEn: '' };
 
   var MAP_Q = 'ورشة حلول الريادة لصيانة السيارات، صناعية الثقبة، الخبر';
   var MAP_LINK = GOOGLE.url || ('https://maps.google.com/?q=' + encodeURIComponent(MAP_Q));
@@ -137,8 +132,8 @@
       var cards = '<div class="wr-grid">' + WARRANTY.map(function (w, i) {
         var circ = 2 * Math.PI * 30;
         return '<div class="wr-card reveal in" style="--i:' + i + '">' +
-          '<svg class="wr-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="tr"/><circle cx="36" cy="36" r="30" class="fl" style="--len:' + circ + ';--off:' + (circ * (1 - w.m / 12)) + '"/></svg>' +
-          '<div class="wr-m"><b>' + w.m + '</b><small>' + t(w.m > 10 ? 'شهراً' : 'أشهر', 'months') + '</small></div>' +
+          '<svg class="wr-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="tr"/><circle cx="36" cy="36" r="30" class="fl" style="--len:' + circ + ';--off:' + (w.m ? circ * (1 - Math.min(1, w.m / WARRANTY_MONTHS)) : 0) + '"/></svg>' +
+          '<div class="wr-m">' + (w.m ? '<b>' + w.m + '</b><small>' + t(w.m > 10 ? 'شهراً' : 'أشهر', 'months') + '</small>' : '<b class="wr-check">✓</b>') + '</div>' +
           '<h3>' + t(w.ar, w.en) + '</h3><p>' + t(w.par, w.pen) + '</p></div>';
       }).join('') + '</div>';
       var notes = compact ? '' : '<div class="wr-notes"><div><h4>' + t('كيف تستفيد من الضمان', 'How to claim') + '</h4><ul>' +
@@ -215,67 +210,13 @@
     R.onLang(r); r();
   });
 
-  /* ---------- Partners + certificate ---------- */
-  document.querySelectorAll('[data-partners]').forEach(function (box) {
-    function render() {
-      var items = PARTNERS.length ? PARTNERS : Array.apply(null, Array(8)).map(function () { return null; });
-      var logo = function (p) {
-        return p ? '<li class="pt-logo" title="' + esc(p.name) + '">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span>' + esc(p.name) + '</span>') + '</li>'
-          : '<li class="pt-logo pt-empty" aria-hidden="true"><span></span></li>';
-      };
-      var row = items.map(logo).join('');
-      box.innerHTML =
-        '<div class="pt-head"><div class="pt-count" dir="ltr"><b data-count="' + PARTNER_COUNT + '">' + PARTNER_COUNT + '</b><span>+</span></div>' +
-        '<p>' + t('شركة ومؤسسة تثق بنا في صيانة مركباتها وأساطيلها.', 'companies trust us with their vehicles and fleets.') + '</p></div>' +
-        '<div class="pt-marquee"' + (R.reduced ? ' data-still' : '') + '><ul class="pt-track">' + row + row + '</ul></div>' +
-        (PARTNERS.length ? '' : '<p class="rv-wait">' + t('بانتظار أسماء وشعارات الشركات لعرضها هنا.', 'Waiting for the company names and logos to show here.') + '</p>');
-      var c = box.querySelector('[data-count]');
-      if (c && 'IntersectionObserver' in window && !R.reduced) {
-        c.textContent = '0';
-        var pio = new IntersectionObserver(function (en) {
-          if (!en[0].isIntersecting) return; pio.disconnect();
-          var t0 = null; (function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); c.textContent = Math.round(PARTNER_COUNT * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(performance.now());
-        }, { threshold: 0.4 });
-        pio.observe(c);
-      }
-    }
-    R.onLang(render); render();
-  });
-
-  document.querySelectorAll('[data-cert]').forEach(function (box) {
-    function render() {
-      var has = !!CERT.img;
-      box.innerHTML =
-        '<button type="button" class="ct-frame' + (has ? '' : ' ct-empty') + '"' + (has ? ' data-zoom' : ' disabled') + ' aria-label="' + t('تكبير الشهادة', 'Enlarge the certificate') + '">' +
-        (has ? '<img src="' + esc(CERT.img) + '" alt="' + t('شهادة شكر', 'Certificate of thanks') + (CERT.from ? ' · ' + esc(CERT.from) : '') + '" loading="lazy">'
-          : '<span class="ct-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg><b>' + t('شهادة شكر', 'Certificate of thanks') + '</b><small>' + t('صورة الشهادة تظهر هنا', 'The certificate image appears here') + '</small></span>') +
-        '<i class="ct-shine" aria-hidden="true"></i></button>' +
-        '<div class="ct-body"><span class="eyebrow">' + t('تقدير نعتز به', 'A recognition we are proud of') + '</span>' +
-        '<h3>' + (CERT.from ? t('شهادة شكر من ', 'Certificate of thanks from ') + esc(CERT.from) : t('شهادة شكر من إحدى الشركات التي نخدمها', 'A certificate of thanks from one of the companies we serve')) + '</h3>' +
-        (CERT.text ? '<blockquote dir="auto">' + esc(t(CERT.text, CERT.textEn || CERT.text)) + '</blockquote>' : '<p class="rv-wait">' + t('بانتظار صورة الشهادة ونصها.', 'Waiting for the certificate image and its wording.') + '</p>') + '</div>';
-    }
-    box.addEventListener('pointermove', function (e) {
-      var f = e.target.closest('.ct-frame'); if (!f || R.reduced) return;
-      var r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      f.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg)';
-      f.style.setProperty('--sx', (x + 0.5) * 100 + '%'); f.style.setProperty('--sy', (y + 0.5) * 100 + '%');
-    });
-    box.addEventListener('pointerleave', function () { var f = box.querySelector('.ct-frame'); if (f) f.style.transform = ''; });
-    box.addEventListener('click', function (e) {
-      if (!e.target.closest('[data-zoom]')) return;
-      var d = document.createElement('dialog'); d.className = 'ct-lightbox';
-      d.innerHTML = '<img src="' + esc(CERT.img) + '" alt=""><button type="button" aria-label="' + t('إغلاق', 'Close') + '">×</button>';
-      document.body.appendChild(d); d.showModal();
-      d.addEventListener('click', function () { d.close(); d.remove(); });
-    });
-    R.onLang(render); render();
-  });
-
   /* ---------- Google reviews ---------- */
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
   var G = '<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>';
   function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= Math.round(n) ? 'on' : '') + '">' + STAR + '</i>'; return '<span class="stars">' + s + '</span>'; }
   document.querySelectorAll('[data-reviews]').forEach(function (box) {
+    // No real reviews yet: hide the whole section rather than show placeholders on the live site
+    if (!REVIEWS.length || !GOOGLE.rating) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
     function render() {
       var has = REVIEWS.length && GOOGLE.rating;
       var summary = '<div class="rv-summary">' + G +
