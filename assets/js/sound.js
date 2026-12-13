@@ -20,16 +20,10 @@
   if (!AC) return;
 
   var KEY = 'riadah-sound';
-  var STYLE_KEY = 'riadah-sound-style';
 
-  /* Two styles to evaluate: "modern" (ambient electronic) and "maqam" (Arabic scales, Hijaz/Kurd/Bayati colours).
-     Preview with ?music=maqam or the switch in the sound menu. */
+  // Emad chose the modern style (Dec 2026). The maqam variant is kept below; preview it with ?music=maqam.
   var style = 'modern';
-  try {
-    var qs = new URLSearchParams(location.search).get('music');
-    style = qs || localStorage.getItem(STYLE_KEY) || 'modern';
-  } catch (e) { /* storage blocked */ }
-  if (style !== 'maqam') style = 'modern';
+  try { if (new URLSearchParams(location.search).get('music') === 'maqam') style = 'maqam'; } catch (e) { /* ignore */ }
 
   // chords: arrays of MIDI notes; scale: notes the melody may use (semitones from root); root: MIDI root
   var MOODS = {
@@ -274,9 +268,7 @@
     panel.innerHTML =
       '<div class="sp-row"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span><div><small>' +
       R.t('الآن يعزف', 'Now playing') + '</small><b>' + name(m) + '</b></div></div>' +
-      '<div class="sp-style" role="group" aria-label="' + R.t('نمط الموسيقى', 'Music style') + '">' +
-      '<button type="button" data-style="modern" class="' + (style === 'modern' ? 'on' : '') + '">' + R.t('حديث', 'Modern') + '</button>' +
-      '<button type="button" data-style="maqam" class="' + (style === 'maqam' ? 'on' : '') + '">' + R.t('مقامات عربية', 'Arabic maqam') + '</button></div>';
+      '';
   }
 
   var panelTimer;
@@ -288,14 +280,7 @@
   }
   panel.addEventListener('pointerenter', function () { clearTimeout(panelTimer); });
   panel.addEventListener('pointerleave', function () { panelTimer = setTimeout(function () { panel.classList.remove('show'); }, 1800); });
-  panel.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-style]');
-    if (!b) return;
-    style = b.dataset.style;
-    try { localStorage.setItem(STYLE_KEY, style); } catch (er) { /* ignore */ }
-    if (on && ctx) { bar = 0; step = 0; }
-    fillPanel();
-  });
+
 
   btn.addEventListener('click', function () {
     if (hint) hideHint();
