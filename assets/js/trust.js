@@ -1,8 +1,9 @@
 /* Al-Riadah — prices, warranty, visit info and Google reviews
    Everything editable is in the four blocks at the top of this file.
 
-   PRICES    Labour only, worked out as hours × HOURLY_RATE. Parts are extra and quoted after inspection.
-             h = labour hours for a mid-size car. Small cars ×0.9, large SUVs / pickups ×1.25.
+   PRICES    Labour only, worked out as hours × the hourly rate for the car type. Parts are extra
+             and quoted after inspection. h = labour hours.
+   RATES     Hourly labour rate in SAR: sedans 125, SUVs and pickups 150.
    WARRANTY  One card per type of job.
    HOURS     Opening hours, Saudi time. day 0 = Sunday … 6 = Saturday. Empty list = closed.
    REVIEWS   Paste real Google reviews here (never invented). While the list is empty the section
@@ -13,8 +14,7 @@
   var R = window.Riadah;
   if (!R) return;
 
-  var HOURLY_RATE = 125; // SAR
-  var SIZE = { S: 0.9, M: 1, L: 1.25 };
+  var RATES = { S: 125, L: 150 }; // SAR per labour hour: S = sedan, L = SUV / pickup
 
   var PRICES = [
     { cat: 'service', ar: 'تغيير زيت وفلتر', en: 'Oil & filter change', h: 0.4, top: 1 },
@@ -56,17 +56,10 @@
     no: [['الاستهلاك الطبيعي (فحمات، زيوت، إطارات)', 'Normal wear (pads, fluids, tyres)'], ['الحوادث أو سوء الاستخدام', 'Accidents or misuse'], ['أي عمل على نفس القطعة في ورشة أخرى', 'Work on the same part by another workshop']]
   };
 
-  // SAMPLE hours for the preview only — replace with the real ones before going live
-  var HOURS_ARE_SAMPLE = true;
-  var HOURS = [
-    [[8, 0, 13, 0], [16, 0, 22, 0]], // Sunday
-    [[8, 0, 13, 0], [16, 0, 22, 0]],
-    [[8, 0, 13, 0], [16, 0, 22, 0]],
-    [[8, 0, 13, 0], [16, 0, 22, 0]],
-    [[8, 0, 13, 0], [16, 0, 22, 0]], // Thursday
-    [],                              // Friday
-    [[8, 0, 13, 0], [16, 0, 22, 0]]  // Saturday
-  ];
+  // Real hours from Emad (13 Dec 2026): Saturday to Thursday 9:30 am – 8:30 pm, closed Friday
+  var HOURS_ARE_SAMPLE = false;
+  var OPEN = [[9, 30, 20, 30]];
+  var HOURS = [OPEN, OPEN, OPEN, OPEN, OPEN, [], OPEN]; // Sunday … Saturday
   var DAYS = [['الأحد', 'Sunday'], ['الإثنين', 'Monday'], ['الثلاثاء', 'Tuesday'], ['الأربعاء', 'Wednesday'], ['الخميس', 'Thursday'], ['الجمعة', 'Friday'], ['السبت', 'Saturday']];
 
   // Real Google data goes here
@@ -84,26 +77,26 @@
   /* ---------- Prices ---------- */
   document.querySelectorAll('[data-prices]').forEach(function (box) {
     var compact = box.hasAttribute('data-compact');
-    var st = { size: 'M', cat: 'all' };
+    var st = { size: 'S', cat: 'all' };
     function render() {
       var list = PRICES.filter(function (p) { return compact ? p.top : (st.cat === 'all' || p.cat === st.cat); });
       box.innerHTML =
         '<div class="pr-controls">' +
         '<div class="pr-size" role="group" aria-label="' + t('حجم السيارة', 'Car size') + '">' +
-        [['S', 'سيدان صغيرة', 'Small car'], ['M', 'متوسطة', 'Mid-size'], ['L', 'جيب أو بيك أب', 'SUV or pickup']].map(function (s) {
+        [['S', 'سيدان · ' + RATES.S + ' ر.س/ساعة', 'Sedan · ' + RATES.S + ' SAR/h'], ['L', 'جيب أو بيك أب · ' + RATES.L + ' ر.س/ساعة', 'SUV or pickup · ' + RATES.L + ' SAR/h']].map(function (s) {
           return '<button type="button" data-size="' + s[0] + '" class="' + (st.size === s[0] ? 'on' : '') + '" aria-pressed="' + (st.size === s[0]) + '">' + t(s[1], s[2]) + '</button>';
         }).join('') + '</div>' +
         (compact ? '' : '<div class="pr-cats">' + CATS.map(function (c) {
           return '<button type="button" data-cat="' + c.id + '" class="chip' + (st.cat === c.id ? ' on' : '') + '">' + t(c.ar, c.en) + '</button>';
         }).join('') + '</div>') + '</div>' +
         '<div class="pr-list">' + list.map(function (p, i) {
-          var h = p.h * SIZE[st.size];
+          var h = p.h, rate = RATES[st.size];
           return '<div class="pr-row" style="--i:' + i + '"><div><b>' + t(p.ar, p.en) + '</b><small>' + t('عمالة تقريبية ', 'Approx. labour ') + (Math.round(h * 10) / 10) + t(' ساعة', ' h') + '</small></div>' +
-            '<div class="pr-price"><small>' + t('يبدأ من', 'From') + '</small><b><span data-to="' + sar(h * HOURLY_RATE) + '">' + num(sar(h * HOURLY_RATE)) + '</span> <i>' + t('ر.س', 'SAR') + '</i></b></div>' +
+            '<div class="pr-price"><small>' + t('يبدأ من', 'From') + '</small><b><span data-to="' + sar(h * rate) + '">' + num(sar(h * rate)) + '</span> <i>' + t('ر.س', 'SAR') + '</i></b></div>' +
             '<button type="button" class="pr-book" data-book="' + bookId(p.cat) + '" aria-label="' + t('احجز', 'Book') + '">' + t('احجز', 'Book') + '</button></div>';
         }).join('') + '</div>' +
-        '<p class="pr-note">' + t('الأسعار للعمالة فقط بسعر ساعة ' + HOURLY_RATE + ' ر.س، والقطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
-          'Labour only, at ' + HOURLY_RATE + ' SAR per hour. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
+        '<p class="pr-note">' + t('الأسعار للعمالة فقط: ساعة العمل ' + RATES.S + ' ر.س للسيدان و' + RATES.L + ' ر.س للجيب والبيك أب، والقطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
+          'Labour only: ' + RATES.S + ' SAR per hour for sedans and ' + RATES.L + ' SAR for SUVs and pickups. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
     }
     box.addEventListener('click', function (e) {
       var s = e.target.closest('[data-size]'), c = e.target.closest('[data-cat]');
