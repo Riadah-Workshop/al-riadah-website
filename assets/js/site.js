@@ -14,7 +14,7 @@
 
   // Simpler menu: four items, with the three business programs grouped under "For companies"
   var NAV = [
-    { href: 'index.html', ar: 'الرئيسية', en: 'Home' },
+    { href: './', ar: 'الرئيسية', en: 'Home' },
     { href: 'services.html', ar: 'الخدمات', en: 'Services' },
     { href: 'simulators.html', ar: 'خطط لإصلاحك', en: 'Plan your repair' },
     { ar: 'للشركات', en: 'For companies', group: [
@@ -29,7 +29,7 @@
   var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
 
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  if (page === '') page = 'index.html';
+  if (page === '' || page === 'index.html') page = './';
 
   /* ---------- Shared chrome ---------- */
   function buildHeader() {
@@ -45,7 +45,7 @@
       var active = n.href === page ? ' class="active" aria-current="page"' : '';
       return '<a href="' + n.href + '"' + active + ' data-en="' + n.en + '">' + n.ar + '</a>';
     }).join('');
-    return '<a class="brand" href="index.html" aria-label="Al-Riadah">' + LOGO +
+    return '<a class="brand" href="./" aria-label="Al-Riadah">' + LOGO +
       '<span class="brand-copy"><strong data-en="Al-Riadah">حلول الريادة</strong><small>SOLUTIONS WORKSHOP</small></span></a>' +
       '<nav class="main-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="header-actions">' +
@@ -59,7 +59,7 @@
     var y = new Date().getFullYear();
     return '<div class="wm" aria-hidden="true"></div><div class="container">' +
       '<div class="footer-grid">' +
-      '<div><a href="index.html" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="Solutions" loading="lazy"></a>' +
+      '<div><a href="./" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="Solutions" loading="lazy"></a>' +
       '<p data-en="An automotive service centre in Thuqbah Industrial Area, Al Khobar. Technician expertise, documented digitally.">مركز صيانة سيارات في صناعية الثقبة بالخبر. خبرة الفنيين، موثقة رقمياً.</p></div>' +
       '<div><h4 data-en="Programs">البرامج</h4><ul>' +
       '<li><a href="nuqati.html" data-en="Nuqati">نقاطي</a></li>' +
@@ -75,7 +75,7 @@
       '<li><a href="tel:+' + WHATSAPP + '" dir="ltr">' + PHONE + '</a></li>' +
       '<li><a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li>' +
       '<li><a href="' + MAP_URL + '" target="_blank" rel="noopener" data-en="Thuqbah Industrial Area, Al Khobar ↗">صناعية الثقبة، الخبر ↗</a></li>' +
-      '<li><a href="index.html#visit" data-en="Opening hours">أوقات العمل</a></li>' +
+      '<li><a href="./#visit" data-en="Opening hours">أوقات العمل</a></li>' +
       '<li><a href="services.html#prices" data-en="Prices">الأسعار</a></li>' +
       '<li><a href="services.html#warranty" data-en="6-month warranty">ضمان 6 أشهر</a></li></ul></div>' +
       '</div>' +
