@@ -81,7 +81,8 @@
       '</div>' +
       '<div class="footer-big" aria-hidden="true">SOLUTIONS</div>' +
       '<div class="footer-bottom"><span>© ' + y + ' <span data-en="Al-Riadah Automotive Care">حلول الريادة لصيانة السيارات</span></span>' +
-      '<span data-en="Reliable service. Clearer oversight.">صيانة موثوقة. رؤية أوضح.</span></div>' +
+      '<span data-en="Reliable service. Clearer oversight.">صيانة موثوقة. رؤية أوضح.</span>' +
+      '<a href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a></div>' +
       '</div>';
   }
 
