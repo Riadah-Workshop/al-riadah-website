@@ -84,7 +84,7 @@ var TEAM = [
   /* ---------- Reviews album: every real Google review, filterable by the team member it names ---------- */
   var album = document.querySelector('[data-review-album]');
   if (!album) return;
-  var pick = 'all';
+  var pick = 'all', starPick = 0;
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
   function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= Math.round(n) ? 'on' : '') + '">' + STAR + '</i>'; return '<span class="stars">' + s + '</span>'; }
   function person(id) { for (var i = 0; i < TEAM.length; i++) if (TEAM[i].id === id) return TEAM[i]; return null; }
@@ -120,7 +120,7 @@ var TEAM = [
           '<em>' + n + '<small>' + t(n === 1 ? 'ذِكر' : 'مرة', n === 1 ? 'mention' : 'mentions') + '</small></em></button>';
       }).join('') +
       '</div>';
-    var list = REVIEWS.map(function (r, i) { r._i = i; return r; }).filter(function (r) { return pick === 'all' || about(r, pick); });
+    var list = REVIEWS.map(function (r, i) { r._i = i; return r; }).filter(function (r) { return (pick === 'all' || about(r, pick)) && (!starPick || (r.stars || 5) === starPick); });
     var cards = list.map(function (r, k) {
       var tags = (r.tech || []).map(person).filter(Boolean).map(function (p) {
         return '<button type="button" class="ra-tag" data-album-pick="' + p.id + '"><img src="' + esc(p.photo) + '" alt="">' + esc(p.name) + '</button>';
@@ -133,10 +133,12 @@ var TEAM = [
         '<figcaption><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><span><b dir="auto">' + esc(r.name) + '</b><small>' + month(r.date) + ' · Google</small></span></figcaption>' +
         (tags ? '<div class="ra-tags">' + tags + '</div>' : '') + '</figure>';
     }).join('');
-    var head = '<div class="ra-score">' + (G.rating ? '<b>' + Number(G.rating).toFixed(1) + '</b>' + stars(G.rating) : '<b>' + (G.count || REVIEWS.length) + '</b>') +
-      '<small>' + (G.rating ? t('من ' + G.count + ' تقييم على Google', G.count + ' reviews on Google') : (G.count ? t('تقييماً على Google · نعرض هنا ' + REVIEWS.length + ' تقييماً مكتوباً', 'reviews on Google · ' + REVIEWS.length + ' written reviews shown here') : t('تقييماً حقيقياً من Google', 'real Google reviews'))) + '</small>' +
-      '<a class="btn btn-sm btn-ghost" href="' + esc(url) + '" target="_blank" rel="noopener">' + t('أضف تقييمك', 'Add your review') + ' <span class="arr">↗</span></a></div>';
-    album.innerHTML = head + board + '<div class="ra-grid">' + cards + '</div>';
+    var addBtn = '<a class="btn btn-sm btn-ghost" href="' + esc(url) + '" target="_blank" rel="noopener">' + t('أضف تقييمك', 'Add your review') + ' <span class="arr">↗</span></a>';
+    var head = (window.RiadahRating && G.rating)
+      ? window.RiadahRating.html(t, { clickable: true, activeStars: starPick, actions: addBtn })
+      : '<div class="ra-score"><b>' + (G.count || REVIEWS.length) + '</b><small>' + t('تقييماً حقيقياً من Google', 'real Google reviews') + '</small>' + addBtn + '</div>';
+    album.innerHTML = head + board + '<div class="ra-grid">' + (cards || '<p class="ra-none">' + t('لا توجد تقييمات بهذا التصفية.', 'No reviews match this filter.') + '</p>') + '</div>';
+    if (window.RiadahRating) window.RiadahRating.watch(album);
   }
   function share(n) {
     var r = REVIEWS[n - 1]; if (!r) return;
@@ -146,6 +148,8 @@ var TEAM = [
     window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + link), '_blank', 'noopener');
   }
   document.addEventListener('click', function (e) {
+    var st = e.target.closest('[data-rw-stars]');
+    if (st && album.contains(st) && !st.disabled) { var v = +st.getAttribute('data-rw-stars'); starPick = starPick === v ? 0 : v; renderAlbum(); return; }
     var s = e.target.closest('[data-share]'); if (s) { share(+s.getAttribute('data-share')); return; }
     var x = e.target.closest('[data-expand]'); if (x) { var c = x.closest('.ra-card'); c.classList.toggle('open'); x.textContent = c.classList.contains('open') ? R.t('عرض أقل', 'Show less') : R.t('اقرأ المزيد', 'Read more'); return; }
   });

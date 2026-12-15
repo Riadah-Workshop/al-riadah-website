@@ -12,10 +12,9 @@
    Google (from Emad's screenshots, 15 Dec 2026), newest first. Ahmed = Emad = أبو عبدالرحمن.
 
    Reviews that name nobody are shown under "The workshop" (عن الورشة).
-   GOOGLE.rating stays null until Emad confirms the exact number shown on Google; until then
-   only the review count is shown, never a score. */
+   GOOGLE.rating and count: copy them exactly from Google Maps when they change. */
 window.RIADAH_REVIEWS = {
-  GOOGLE: { rating: null, count: 115 }, // total from Emad, 15 Dec 2026; rating still to confirm,
+  GOOGLE: { rating: 4.9, count: 115 }, // as shown on Google, confirmed by Emad 15 Dec 2026,
   REVIEW_URL: 'https://g.page/r/CZpqO-datVASEAE/review',
   REVIEWS: [
     {"name": "sami ahmd", "stars": 5, "date": "2026-12", "text": "نزير والله شغله مضبوط انصح فيه 👍", "tech": ["nazir"]},
