@@ -6,8 +6,7 @@
    RATES     Hourly labour rate in SAR: sedans 125, SUVs and pickups 150.
    WARRANTY  One card per type of job.
    HOURS     Opening hours, Saudi time. day 0 = Sunday … 6 = Saturday. Empty list = closed.
-   REVIEWS   Paste real Google reviews here (never invented). While the list is empty the section
-             shows an invitation to review on Google instead.
+   REVIEWS   Real Google reviews and the rating are in assets/js/reviews.js (never invented).
 */
 (function () {
   'use strict';
@@ -64,10 +63,12 @@
   var DAYS = [['الأحد', 'Sunday'], ['الإثنين', 'Monday'], ['الثلاثاء', 'Tuesday'], ['الأربعاء', 'Wednesday'], ['الخميس', 'Thursday'], ['الجمعة', 'Friday'], ['السبت', 'Saturday']];
 
   // Real Google data goes here
-  var GOOGLE = { rating: null, count: null, url: '' }; // e.g. { rating: 4.9, count: 132, url: 'https://maps.app.goo.gl/…' }
+  // Rating, review link and reviews live in assets/js/reviews.js
+  var RV = window.RIADAH_REVIEWS || {};
+  var GOOGLE = { rating: (RV.GOOGLE || {}).rating || null, count: (RV.GOOGLE || {}).count || null, url: '' };
   // Google "write a review" link from Emad (15 Dec 2026). Opens the review box on the Google Business Profile.
-  var REVIEW_URL = 'https://g.page/r/CZpqO-datVASEAE/review';
-  var REVIEWS = []; // e.g. { name: 'محمد', when: 'قبل شهر', stars: 5, text: '…', lang: 'ar' }
+  var REVIEW_URL = RV.REVIEW_URL || 'https://g.page/r/CZpqO-datVASEAE/review';
+  var REVIEWS = RV.REVIEWS || []; // e.g. { name: 'محمد', when: 'قبل شهر', stars: 5, text: '…', lang: 'ar' }
 
   var MAP_Q = 'ورشة حلول الريادة لصيانة السيارات، صناعية الثقبة، الخبر';
   var MAP_LINK = GOOGLE.url || ('https://maps.google.com/?q=' + encodeURIComponent(MAP_Q));
