@@ -1419,18 +1419,34 @@ html.bk-open { overflow: hidden; }
 .ra-faces { display: flex; }
 .ra-faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--bg, #07090c); margin-inline-start: -12px; }
 .ra-faces img:first-child { margin-inline-start: 0; }
-.ra-score { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ra-score { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ra-score .btn { margin-inline-start: auto; }
 .ra-score b { font-family: var(--font-en); font-size: 34px; line-height: 1; }
 .ra-score small { color: var(--muted); }
-.ra-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.ra-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: border-color .25s, background .25s; }
-.ra-chips button:first-child { padding-inline: 16px; }
-.ra-chips button img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
-.ra-chips button small { color: var(--muted); font-size: 12px; }
-.ra-chips button.on { border-color: var(--lime); background: var(--lime-soft); }
-.ra-chips button[disabled] { opacity: .4; cursor: default; }
-.ra-grid { columns: 3 280px; column-gap: 14px; }
-.ra-card { break-inside: avoid; margin: 0 0 14px; padding: 20px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 12px; animation: sheet-in .5s var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+.ra-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.ra-board button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; text-align: start; cursor: pointer; transition: border-color .25s, background .25s, transform .25s; }
+.ra-board button:hover:not([disabled]) { transform: translateY(-2px); border-color: var(--line-strong); }
+.ra-board button.on { border-color: var(--lime); background: var(--lime-soft); }
+.ra-board button[disabled] { opacity: .45; cursor: default; }
+.ra-board img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex: none; }
+.ra-board span { flex: 1; display: grid; min-width: 0; }
+.ra-board span b { font-size: 15px; line-height: 1.25; }
+.ra-board span small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ra-board em { font-style: normal; font-family: var(--font-en); font-size: 26px; font-weight: 700; color: var(--lime); display: grid; justify-items: center; line-height: 1; }
+.ra-board em small { font-family: var(--font-ar); font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.ra-board .ra-all { justify-content: center; gap: 10px; }
+.ra-board .ra-all b { font-family: var(--font-en); font-size: 26px; color: var(--lime); }
+.ra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+.ra-head { display: flex; align-items: center; justify-content: space-between; }
+.ra-share { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.ra-share:hover { color: var(--lime); border-color: var(--lime); }
+.ra-share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ra-card.is-long blockquote { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.ra-card.is-long.open blockquote { display: block; }
+.ra-more-btn { justify-self: start; background: none; border: 0; padding: 0; color: var(--lime); font: inherit; font-size: 13px; cursor: pointer; }
+.ra-card.flash { border-color: var(--lime); box-shadow: 0 0 0 3px var(--lime-soft); }
+button.ra-tag { border: 0; font: inherit; font-size: 12px; cursor: pointer; }
+.ra-card { margin: 0; padding: 20px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 12px; animation: sheet-in .5s var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
 .ra-card blockquote { margin: 0; font-size: 15px; line-height: 1.75; color: #d6dbe0; }
 .ra-card figcaption { display: flex; align-items: center; gap: 10px; }
 .ra-card figcaption > span:last-child { display: grid; }
@@ -1439,3 +1455,4 @@ html.bk-open { overflow: hidden; }
 .ra-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--lime-soft); color: #dfe8c4; }
 .ra-tag img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
 .ra-more { margin-top: 8px; }
+@media (max-width: 640px) { .ra-board { grid-template-columns: 1fr 1fr; } .ra-board .ra-all { grid-column: 1 / -1; } .ra-board img { width: 36px; height: 36px; } .ra-board em { font-size: 20px; } .ra-board span b { white-space: normal; } }

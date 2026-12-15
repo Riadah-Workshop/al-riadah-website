@@ -221,17 +221,23 @@
   function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= Math.round(n) ? 'on' : '') + '">' + STAR + '</i>'; return '<span class="stars">' + s + '</span>'; }
   document.querySelectorAll('[data-reviews]').forEach(function (box) {
     // No real reviews yet: hide the whole section rather than show placeholders on the live site
-    if (!REVIEWS.length || !GOOGLE.rating) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
+    if (!REVIEWS.length) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
     function render() {
-      var has = REVIEWS.length && GOOGLE.rating;
+      var has = REVIEWS.length;
+      var MON = R.lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      function when(r) { if (r.when) return r.when; if (!r.date) return ''; var p = r.date.split('-'); return MON[+p[1] - 1] + ' ' + p[0]; }
+      // Home shows the newest reviews with some substance; the full album is on the team page
+      var picks = REVIEWS.filter(function (r) { return r.text.length >= 60 && r.text.length <= 420; }).slice(0, 8);
       var summary = '<div class="rv-summary">' + G +
-        (has
+        (GOOGLE.rating
           ? '<div><b class="rv-score">' + GOOGLE.rating.toFixed(1) + '</b>' + stars(GOOGLE.rating) + '<small>' + t('من ' + GOOGLE.count + ' تقييم على Google', GOOGLE.count + ' reviews on Google') + '</small></div>'
+          : has ? '<div><b class="rv-score" dir="ltr">' + REVIEWS.length + '</b><small style="grid-column:auto">' + t('تقييماً حقيقياً من عملائنا على Google', 'real reviews from our customers on Google') + '</small></div>'
           : '<div><b class="rv-score">' + t('قيّمنا', 'Rate us') + '</b>' + stars(5) + '<small>' + t('تقييمات Google الحقيقية تظهر هنا', 'Your real Google reviews appear here') + '</small></div>') +
-        '<a class="btn btn-sm btn-ghost" href="' + (has ? MAP_LINK : REVIEW_URL) + '" target="_blank" rel="noopener">' + t(has ? 'كل التقييمات' : 'اكتب تقييماً', has ? 'All reviews' : 'Write a review') + ' <span class="arr">↗</span></a></div>';
+        (has ? '<a class="btn btn-sm" href="team.html#reviews-album">' + t('ألبوم التقييمات', 'Reviews album') + ' <span class="arr">↗</span></a>' : '') +
+        '<a class="btn btn-sm btn-ghost" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + t('اكتب تقييماً', 'Write a review') + ' <span class="arr">↗</span></a></div>';
       var track = has
-        ? REVIEWS.map(function (r, i) {
-          return '<figure class="rv-card" style="--i:' + i + '"><div class="rv-top"><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><div><b>' + esc(r.name) + '</b><small>' + esc(r.when || '') + '</small></div>' + G + '</div>' +
+        ? picks.map(function (r, i) {
+          return '<figure class="rv-card" style="--i:' + i + '"><div class="rv-top"><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><div><b dir="auto">' + esc(r.name) + '</b><small>' + esc(when(r)) + '</small></div>' + G + '</div>' +
             stars(r.stars || 5) + '<blockquote dir="auto">' + esc(r.text) + '</blockquote></figure>';
         }).join('')
         : [0, 1, 2].map(function (i) {
