@@ -65,6 +65,8 @@
 
   // Real Google data goes here
   var GOOGLE = { rating: null, count: null, url: '' }; // e.g. { rating: 4.9, count: 132, url: 'https://maps.app.goo.gl/…' }
+  // Google "write a review" link from Emad (15 Dec 2026). Opens the review box on the Google Business Profile.
+  var REVIEW_URL = 'https://g.page/r/CZpqO-datVASEAE/review';
   var REVIEWS = []; // e.g. { name: 'محمد', when: 'قبل شهر', stars: 5, text: '…', lang: 'ar' }
 
   var MAP_Q = 'ورشة حلول الريادة لصيانة السيارات، صناعية الثقبة، الخبر';
@@ -186,7 +188,9 @@
         }).join('') + '</ul>' +
         (HOURS_ARE_SAMPLE ? '<p class="vs-sample">' + t('أوقات تجريبية للمعاينة، ستُستبدل بأوقاتكم الفعلية.', 'Sample hours for the preview, to be replaced with your real ones.') + '</p>' : '') +
         '<div class="vs-actions"><a class="btn" href="' + MAP_LINK + '" target="_blank" rel="noopener">' + t('الاتجاهات', 'Directions') + ' <span class="arr">↗</span></a>' +
-        '<a class="btn btn-ghost" href="tel:+966550435413" dir="ltr">+966 55 043 5413</a></div></div>' +
+        '<a class="btn btn-ghost" href="tel:+966550435413" dir="ltr">+966 55 043 5413</a></div>' +
+        '<a class="vs-review" href="' + REVIEW_URL + '" target="_blank" rel="noopener"><span class="vs-stars" aria-hidden="true">★★★★★</span>' +
+        '<span><b>' + t('قيّمنا على Google', 'Review us on Google') + '</b><small>' + t('رأيك يساعد غيرك على اختيار ورشة يثق بها', 'Your review helps others find a workshop they can trust') + '</small></span><span class="arr" aria-hidden="true">↗</span></a></div>' +
         '<div class="vs-map" data-mapbox>' +
         '<svg class="vs-mapart" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="vsg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(160,190,220,.08)"/></pattern></defs><rect width="400" height="300" fill="url(#vsg)"/>' +
         '<path d="M0 210 C80 190 120 230 200 200 S330 150 400 170" stroke="rgba(160,190,220,.18)" stroke-width="10" fill="none"/><path d="M150 0 L170 300 M260 0 L240 300 M0 90 L400 110" stroke="rgba(160,190,220,.12)" stroke-width="6" fill="none"/>' +
@@ -223,7 +227,7 @@
         (has
           ? '<div><b class="rv-score">' + GOOGLE.rating.toFixed(1) + '</b>' + stars(GOOGLE.rating) + '<small>' + t('من ' + GOOGLE.count + ' تقييم على Google', GOOGLE.count + ' reviews on Google') + '</small></div>'
           : '<div><b class="rv-score">' + t('قيّمنا', 'Rate us') + '</b>' + stars(5) + '<small>' + t('تقييمات Google الحقيقية تظهر هنا', 'Your real Google reviews appear here') + '</small></div>') +
-        '<a class="btn btn-sm btn-ghost" href="' + MAP_LINK + '" target="_blank" rel="noopener">' + t(has ? 'كل التقييمات' : 'اكتب تقييماً', has ? 'All reviews' : 'Write a review') + ' <span class="arr">↗</span></a></div>';
+        '<a class="btn btn-sm btn-ghost" href="' + (has ? MAP_LINK : REVIEW_URL) + '" target="_blank" rel="noopener">' + t(has ? 'كل التقييمات' : 'اكتب تقييماً', has ? 'All reviews' : 'Write a review') + ' <span class="arr">↗</span></a></div>';
       var track = has
         ? REVIEWS.map(function (r, i) {
           return '<figure class="rv-card" style="--i:' + i + '"><div class="rv-top"><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><div><b>' + esc(r.name) + '</b><small>' + esc(r.when || '') + '</small></div>' + G + '</div>' +
