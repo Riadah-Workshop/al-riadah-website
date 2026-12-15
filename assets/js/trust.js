@@ -228,13 +228,10 @@
       function when(r) { if (r.when) return r.when; if (!r.date) return ''; var p = r.date.split('-'); return MON[+p[1] - 1] + ' ' + p[0]; }
       // Home shows the newest reviews with some substance; the full album is on the team page
       var picks = REVIEWS.filter(function (r) { return r.text.length >= 60 && r.text.length <= 420; }).slice(0, 8);
-      var summary = '<div class="rv-summary">' + G +
-        (GOOGLE.rating
-          ? '<div><b class="rv-score">' + GOOGLE.rating.toFixed(1) + '</b>' + stars(GOOGLE.rating) + '<small>' + t('من ' + GOOGLE.count + ' تقييم على Google', GOOGLE.count + ' reviews on Google') + '</small></div>'
-          : has ? '<div><b class="rv-score" dir="ltr">' + (GOOGLE.count || REVIEWS.length) + '</b><small style="grid-column:auto">' + t('تقييماً من عملائنا على Google', 'reviews from our customers on Google') + '</small></div>'
-          : '<div><b class="rv-score">' + t('قيّمنا', 'Rate us') + '</b>' + stars(5) + '<small>' + t('تقييمات Google الحقيقية تظهر هنا', 'Your real Google reviews appear here') + '</small></div>') +
-        (has ? '<a class="btn btn-sm" href="team.html#reviews-album">' + t('ألبوم التقييمات', 'Reviews album') + ' <span class="arr">↗</span></a>' : '') +
-        '<a class="btn btn-sm btn-ghost" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + t('اكتب تقييماً', 'Write a review') + ' <span class="arr">↗</span></a></div>';
+      var acts = (has ? '<a class="btn btn-sm" href="team.html#reviews-album">' + t('ألبوم التقييمات', 'Reviews album') + ' <span class="arr">↗</span></a>' : '') +
+        '<a class="btn btn-sm btn-ghost" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + t('اكتب تقييماً', 'Write a review') + ' <span class="arr">↗</span></a>';
+      var summary = (window.RiadahRating && GOOGLE.rating) ? window.RiadahRating.html(t, { actions: acts }) :
+        '<div class="rv-summary">' + G + '<div><b class="rv-score" dir="ltr">' + (GOOGLE.count || REVIEWS.length) + '</b><small style="grid-column:auto">' + t('تقييماً من عملائنا على Google', 'reviews from our customers on Google') + '</small></div>' + acts + '</div>';
       var track = has
         ? picks.map(function (r, i) {
           return '<figure class="rv-card" style="--i:' + i + '"><div class="rv-top"><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><div><b dir="auto">' + esc(r.name) + '</b><small>' + esc(when(r)) + '</small></div>' + G + '</div>' +
@@ -246,6 +243,7 @@
         }).join('');
       box.innerHTML = summary + '<div class="rv-track" tabindex="0" aria-label="' + t('تقييمات العملاء', 'Customer reviews') + '">' + track + '</div>' +
         (has ? '' : '<p class="rv-wait">' + t('بانتظار تقييماتكم الحقيقية من Google لعرضها هنا.', 'Waiting for your real Google reviews to show here.') + '</p>');
+      if (window.RiadahRating) window.RiadahRating.watch(box);
     }
     R.onLang(render);
     render();
