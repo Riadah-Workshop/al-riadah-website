@@ -76,6 +76,7 @@
       '<li><a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li>' +
       '<li><a href="' + MAP_URL + '" target="_blank" rel="noopener" data-en="Thuqbah Industrial Area, Al Khobar ↗">صناعية الثقبة، الخبر ↗</a></li>' +
       '<li><a href="./#visit" data-en="Opening hours">أوقات العمل</a></li>' +
+      '<li><a href="https://g.page/r/CZpqO-datVASEAE/review" target="_blank" rel="noopener" data-en="★ Review us on Google ↗">★ قيّمنا على Google ↗</a></li>' +
       '<li><a href="services.html#prices" data-en="Prices">الأسعار</a></li>' +
       '<li><a href="services.html#warranty" data-en="6-month warranty">ضمان 6 أشهر</a></li></ul></div>' +
       '</div>' +
