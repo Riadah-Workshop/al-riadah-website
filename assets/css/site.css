@@ -1406,3 +1406,36 @@ html.bk-open { overflow: hidden; }
 .vs-stars { color: #f5c542; letter-spacing: 2px; font-size: 17px; white-space: nowrap; }
 .vs-review .arr { color: var(--muted); }
 @media (max-width: 520px) { .vs-review { flex-wrap: wrap; row-gap: 6px; } .vs-stars { flex-basis: 100%; } }
+
+/* Member card: link to reviews that name this person */
+.m-reviews { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #f5c542; }
+.m-reviews:hover { text-decoration: underline; }
+
+/* Reviews album (team page) */
+.ra-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 26px; border-radius: var(--radius); background: var(--panel); border: 1px solid rgba(199,228,74,.3); }
+.ra-invite > div:nth-child(2) { flex: 1; min-width: 240px; display: grid; gap: 6px; }
+.ra-invite b { font-size: 19px; }
+.ra-invite p { margin: 0; color: var(--muted); line-height: 1.7; }
+.ra-faces { display: flex; }
+.ra-faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--bg, #07090c); margin-inline-start: -12px; }
+.ra-faces img:first-child { margin-inline-start: 0; }
+.ra-score { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ra-score b { font-family: var(--font-en); font-size: 34px; line-height: 1; }
+.ra-score small { color: var(--muted); }
+.ra-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ra-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: border-color .25s, background .25s; }
+.ra-chips button:first-child { padding-inline: 16px; }
+.ra-chips button img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.ra-chips button small { color: var(--muted); font-size: 12px; }
+.ra-chips button.on { border-color: var(--lime); background: var(--lime-soft); }
+.ra-chips button[disabled] { opacity: .4; cursor: default; }
+.ra-grid { columns: 3 280px; column-gap: 14px; }
+.ra-card { break-inside: avoid; margin: 0 0 14px; padding: 20px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 12px; animation: sheet-in .5s var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+.ra-card blockquote { margin: 0; font-size: 15px; line-height: 1.75; color: #d6dbe0; }
+.ra-card figcaption { display: flex; align-items: center; gap: 10px; }
+.ra-card figcaption > span:last-child { display: grid; }
+.ra-card figcaption small { color: var(--muted); font-size: 12px; }
+.ra-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ra-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--lime-soft); color: #dfe8c4; }
+.ra-tag img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.ra-more { margin-top: 8px; }
