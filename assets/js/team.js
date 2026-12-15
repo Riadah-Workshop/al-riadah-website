@@ -58,7 +58,8 @@ var TEAM = [
 
   var RV = window.RIADAH_REVIEWS || {};
   var REVIEWS = RV.REVIEWS || [];
-  function mentions(id) { return REVIEWS.filter(function (r) { return (r.tech || []).indexOf(id) > -1; }).length; }
+  function about(r, id) { return id === 'workshop' ? !(r.tech || []).length : (r.tech || []).indexOf(id) > -1; }
+  function mentions(id) { return REVIEWS.filter(function (r) { return about(r, id); }).length; }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -92,7 +93,7 @@ var TEAM = [
   var MONTHS = { ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
     en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
   function month(d) { if (!d) return ''; var p = String(d).split('-'); return MONTHS[R.lang][+p[1] - 1] + ' ' + p[0]; }
-  try { var q = new URLSearchParams(location.search).get('tech'); if (q && person(q)) pick = q; } catch (e) { /* ignore */ }
+  try { var q = new URLSearchParams(location.search).get('tech'); if (q && (person(q) || q === 'workshop')) pick = q; } catch (e) { /* ignore */ }
   function pageUrl(extra) { return location.origin + location.pathname + extra; }
 
   function renderAlbum() {
@@ -111,13 +112,15 @@ var TEAM = [
     // Per-member board: photo, name, how many reviews mention him
     var board = '<div class="ra-board" role="group" aria-label="' + t('تصفية حسب الفريق', 'Filter by team member') + '">' +
       '<button type="button" data-album-pick="all" class="ra-all' + (pick === 'all' ? ' on' : '') + '"><b>' + REVIEWS.length + '</b><span>' + t('كل التقييمات', 'All reviews') + '</span></button>' +
+      '<button type="button" data-album-pick="workshop" class="ra-ws' + (pick === 'workshop' ? ' on' : '') + '"><img src="assets/img/logo-emblem.png" alt=""><span><b>' + t('عن الورشة', 'The workshop') + '</b><small>' + t('تقييمات عامة', 'Overall reviews') + '</small></span><em>' + mentions('workshop') + '<small>' + t('تقييم', 'reviews') + '</small></em></button>' +
       ordered.map(function (p) {
         var n = mentions(p.id);
         return '<button type="button" data-album-pick="' + p.id + '" class="' + (pick === p.id ? 'on' : '') + '"' + (n ? '' : ' disabled') + '>' +
           '<img src="' + esc(p.photo) + '" alt="" loading="lazy"><span><b>' + esc(p.name) + '</b><small>' + esc(p.role[l]) + '</small></span>' +
           '<em>' + n + '<small>' + t(n === 1 ? 'ذِكر' : 'مرة', n === 1 ? 'mention' : 'mentions') + '</small></em></button>';
-      }).join('') + '</div>';
-    var list = REVIEWS.map(function (r, i) { r._i = i; return r; }).filter(function (r) { return pick === 'all' || (r.tech || []).indexOf(pick) > -1; });
+      }).join('') +
+      '</div>';
+    var list = REVIEWS.map(function (r, i) { r._i = i; return r; }).filter(function (r) { return pick === 'all' || about(r, pick); });
     var cards = list.map(function (r, k) {
       var tags = (r.tech || []).map(person).filter(Boolean).map(function (p) {
         return '<button type="button" class="ra-tag" data-album-pick="' + p.id + '"><img src="' + esc(p.photo) + '" alt="">' + esc(p.name) + '</button>';
@@ -130,8 +133,8 @@ var TEAM = [
         '<figcaption><span class="rv-av">' + esc(r.name.charAt(0)) + '</span><span><b dir="auto">' + esc(r.name) + '</b><small>' + month(r.date) + ' · Google</small></span></figcaption>' +
         (tags ? '<div class="ra-tags">' + tags + '</div>' : '') + '</figure>';
     }).join('');
-    var head = '<div class="ra-score">' + (G.rating ? '<b>' + Number(G.rating).toFixed(1) + '</b>' + stars(G.rating) : '<b>' + REVIEWS.length + '</b>') +
-      '<small>' + (G.rating ? t('من ' + G.count + ' تقييم على Google', G.count + ' reviews on Google') : t('تقييماً حقيقياً من Google', 'real Google reviews')) + '</small>' +
+    var head = '<div class="ra-score">' + (G.rating ? '<b>' + Number(G.rating).toFixed(1) + '</b>' + stars(G.rating) : '<b>' + (G.count || REVIEWS.length) + '</b>') +
+      '<small>' + (G.rating ? t('من ' + G.count + ' تقييم على Google', G.count + ' reviews on Google') : (G.count ? t('تقييماً على Google · نعرض هنا ' + REVIEWS.length + ' تقييماً مكتوباً', 'reviews on Google · ' + REVIEWS.length + ' written reviews shown here') : t('تقييماً حقيقياً من Google', 'real Google reviews'))) + '</small>' +
       '<a class="btn btn-sm btn-ghost" href="' + esc(url) + '" target="_blank" rel="noopener">' + t('أضف تقييمك', 'Add your review') + ' <span class="arr">↗</span></a></div>';
     album.innerHTML = head + board + '<div class="ra-grid">' + cards + '</div>';
   }
