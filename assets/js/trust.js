@@ -231,7 +231,7 @@
       var summary = '<div class="rv-summary">' + G +
         (GOOGLE.rating
           ? '<div><b class="rv-score">' + GOOGLE.rating.toFixed(1) + '</b>' + stars(GOOGLE.rating) + '<small>' + t('من ' + GOOGLE.count + ' تقييم على Google', GOOGLE.count + ' reviews on Google') + '</small></div>'
-          : has ? '<div><b class="rv-score" dir="ltr">' + REVIEWS.length + '</b><small style="grid-column:auto">' + t('تقييماً حقيقياً من عملائنا على Google', 'real reviews from our customers on Google') + '</small></div>'
+          : has ? '<div><b class="rv-score" dir="ltr">' + (GOOGLE.count || REVIEWS.length) + '</b><small style="grid-column:auto">' + t('تقييماً من عملائنا على Google', 'reviews from our customers on Google') + '</small></div>'
           : '<div><b class="rv-score">' + t('قيّمنا', 'Rate us') + '</b>' + stars(5) + '<small>' + t('تقييمات Google الحقيقية تظهر هنا', 'Your real Google reviews appear here') + '</small></div>') +
         (has ? '<a class="btn btn-sm" href="team.html#reviews-album">' + t('ألبوم التقييمات', 'Reviews album') + ' <span class="arr">↗</span></a>' : '') +
         '<a class="btn btn-sm btn-ghost" href="' + REVIEW_URL + '" target="_blank" rel="noopener">' + t('اكتب تقييماً', 'Write a review') + ' <span class="arr">↗</span></a></div>';
