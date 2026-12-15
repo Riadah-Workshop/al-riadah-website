@@ -48,7 +48,7 @@ var TEAM = [
     var people = TEAM.slice().sort(function (a, b) { return (b.lead ? 1 : 0) - (a.lead ? 1 : 0); });
     var html = people.map(function (p, i) {
       return '<article class="member reveal in" style="--d:' + (i * 0.08) + 's" tabindex="0">' +
-        '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        '<img src="' + esc(p.photo) + '" alt="' + esc(p.name + ' - ' + p.role[l]) + '" loading="lazy">' +
         '<div class="info"><span class="role">' + esc(p.role[l]) + '</span>' +
         '<h3>' + esc(p.name) + '</h3><div class="exp">' + esc(p.note[l]) + '</div>' +
         '<div class="skills">' + p.skills.map(function (s) { return '<span>' + esc(s[l]) + '</span>'; }).join('') + '</div></div>' +

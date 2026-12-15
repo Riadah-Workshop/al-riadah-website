@@ -59,7 +59,7 @@
     var y = new Date().getFullYear();
     return '<div class="wm" aria-hidden="true"></div><div class="container">' +
       '<div class="footer-grid">' +
-      '<div><a href="./" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="Solutions" loading="lazy"></a>' +
+      '<div><a href="./" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="شعار حلول الريادة لصيانة السيارات" width="400" height="219" loading="lazy"></a>' +
       '<p data-en="An automotive service centre in Thuqbah Industrial Area, Al Khobar. Technician expertise, documented digitally.">مركز صيانة سيارات في صناعية الثقبة بالخبر. خبرة الفنيين، موثقة رقمياً.</p></div>' +
       '<div><h4 data-en="Programs">البرامج</h4><ul>' +
       '<li><a href="nuqati.html" data-en="Nuqati">نقاطي</a></li>' +
