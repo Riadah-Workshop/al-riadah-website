@@ -14,6 +14,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | `simulators.html` | **Maintenance simulator** (service → car → gearbox, common issues, parts, step-by-step job with times) and **bodywork simulator** (click each damaged piece, choose repair / paint / replace) |
 | `services.html` | All eight services, maintenance tips, oil-change calculator, FAQ |
 | `nuqati.html` | Nuqati program with the **live control room** demo, its six features and goals |
+| `simulation/index.html`, `simulation/en/index.html` | Nuqati **driver cockpit simulation** (Arabic and English): gas and brake pedals, the 80 km/h road-limit alert, harsh-braking notes, sample document and inspection-sticker scans, oil-change tracker. One self-contained file each; an illustrative demo, not the real app |
 | `platform.html` | The online maintenance platform for clients and companies |
 | `fleet.html` | Fleet contracts, with the control room demo |
 | `team.html` | Our team |
