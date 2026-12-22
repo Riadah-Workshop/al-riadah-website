@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cockpit simulation: try the Nuqati driver app | Al-Riadah</title>
+<meta name="description" content="Press the gas and brake pedals and see how the Nuqati app alerts the driver past the 80 km/h road limit or on harsh braking. Try the document scan, the periodic inspection sticker and the oil-change tracker. An illustrative simulation.">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="canonical" href="https://al-riadah.sa/simulation/en/">
+<link rel="alternate" hreflang="ar" href="https://al-riadah.sa/simulation/">
+<link rel="alternate" hreflang="en" href="https://al-riadah.sa/simulation/en/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://al-riadah.sa/simulation/en/">
+<meta property="og:site_name" content="حلول الريادة لصيانة السيارات">
+<meta property="og:title" content="Cockpit simulation: try the Nuqati driver app | Al-Riadah">
+<meta property="og:description" content="Press the gas and brake pedals and see how the Nuqati app alerts the driver past the 80 km/h road limit or on harsh braking. Try the document scan, the periodic inspection sticker and the oil-change tracker. An illustrative simulation.">
+<meta property="og:image" content="https://al-riadah.sa/assets/img/workshop-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+<style>
+:root{--bg:#0E1A2B;--panel:#18304D;--ink:#EEF2EA;--mut:#B9C6D6;--lime:#B8E04A;--cy:#4AD6E0;--warn:#F2C14E;--bad:#FF8A7A;--deep:#0A1320}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:22px}
+.top p{color:var(--mut);font-size:14px}
+.nav{display:flex;gap:14px;font-size:14px}.nav a{color:var(--lime)}
+.tagdemo{background:var(--panel);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--warn)}
+</style>
+<div class="top">
+<div><h1>Cockpit simulation · Nuqati</h1><p>Press the pedals with the mouse or by touch, or with the ↑ and ↓ keys.</p></div>
+<p class="nav"><a href="../../nuqati.html">About Nuqati</a><a href="../../">Al-Riadah</a><a href="../" lang="ar">العربية</a></p><span class="tagdemo">Illustrative simulation with sample numbers and cards, not the real app</span>
+</div>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.cabin{position:relative;background:#05090f;border-radius:18px;overflow:hidden}
+#cv{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none}
+#sticker{position:absolute;top:9%;left:8%;background:#fff;color:#0E1A2B;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;border:2px solid var(--lime)}
+.pedals{display:flex;gap:14px;justify-content:center;align-items:flex-end;padding:12px 14px 16px;background:linear-gradient(#11161d,#05090f)}
+.pedal{user-select:none;-webkit-user-select:none;touch-action:none;border-radius:14px;font-weight:700;font-size:16px;color:#fff;transition:transform .08s}
+.pedal small{display:block;font-weight:400;font-size:12px;opacity:.85}
+#brake{width:46%;max-width:260px;height:74px;background:repeating-linear-gradient(90deg,#5a2630 0 10px,#6d2f3b 10px 20px);border:2px solid var(--bad)}
+#gas{width:26%;max-width:150px;height:104px;background:repeating-linear-gradient(0deg,#27402a 0 10px,#2f4d33 10px 20px);border:2px solid var(--lime)}
+.pedal.on{transform:translateY(6px) scale(.97);filter:brightness(1.35)}
+.opts{display:flex;gap:10px;justify-content:center;padding:0 14px 14px;background:#05090f;flex-wrap:wrap}
+.opts button{background:var(--panel);border-radius:999px;padding:4px 14px;font-size:13px}
+</style>
+<div class="stage">
+<div class="cabin">
+<canvas id="cv" width="960" height="600" aria-label="View from inside the cabin: the road ahead, the steering wheel with both hands on it, and the speedometer. The driver's face is not shown."></canvas>
+<button id="sticker" type="button">Inspection sticker · scan it</button>
+<div class="pedals">
+<button id="brake" class="pedal" type="button">Brake<small>hold = harsh braking</small></button>
+<button id="gas" class="pedal" type="button">Gas<small>short taps = gentle</small></button>
+</div>
+<div class="opts">
+<button id="snd" type="button">Sound: off</button>
+<button id="rst" type="button">Restart</button>
+</div>
+</div>
+
+<style>
+.phone{background:var(--deep);border:6px solid #2F4B6E;border-radius:38px;padding:16px 14px 12px;position:relative;min-height:560px;display:flex;flex-direction:column}
+.phone::before{content:"";width:90px;height:8px;border-radius:8px;background:#2F4B6E;margin:0 auto 10px}
+.app{font-weight:800;text-align:center;font-size:18px;color:var(--lime)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;background:var(--panel);border-radius:10px;padding:6px 2px;font-size:14px}
+.tabs button.on{background:var(--lime);color:#0E1A2B;font-weight:700}
+.pane{display:none;flex:1;flex-direction:column;gap:10px}
+.pane.on{display:flex}
+.ringrow{display:flex;align-items:center;justify-content:space-around;gap:8px}
+.ringbox{position:relative;width:128px;height:128px}
+.ringbox svg{width:128px;height:128px;transform:rotate(-90deg)}
+.ringbox b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+.spd b{font-size:44px;line-height:1.1;display:block;text-align:center}
+.spd span{display:block;text-align:center;color:var(--mut);font-size:13px}
+.spd.over b{color:var(--warn)}.spd.sev b{color:var(--bad)}
+.limit{width:58px;height:58px;border-radius:50%;background:#fff;border:6px solid #d6362f;color:#111;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.alert{min-height:64px;border-radius:14px;padding:8px 12px;background:var(--panel);font-size:15px;display:flex;align-items:center;gap:8px}
+.alert.warn{background:var(--warn);color:#201a05;font-weight:700}
+.alert.bad{background:var(--bad);color:#2a0b07;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cnt div{background:var(--panel);border-radius:12px;text-align:center;padding:6px 2px;font-size:13px;color:var(--mut)}
+.cnt b{display:block;font-size:22px;color:var(--ink)}
+.hint{font-size:12px;color:var(--mut)}
+.doc{background:var(--panel);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.doc p{font-size:14px}.doc small{display:block;color:var(--mut);font-size:12px}
+.doc small.ok{color:var(--lime)}
+.btn{background:var(--lime);color:#0E1A2B;font-weight:700;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.btn.alt{background:var(--cy)}.btn.ghost{background:#24405F;color:var(--ink)}
+.scan{position:absolute;inset:0;background:rgba(5,9,15,.96);border-radius:32px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+.scan.on{display:flex}
+.card{position:relative;width:250px;height:156px;border-radius:12px;background:linear-gradient(135deg,#dfe9d2,#b9d0c0);color:#12202c;padding:10px 12px;text-align:left;font-size:13px;overflow:hidden}
+.card b{display:block;font-size:15px}
+.card i{position:absolute;right:10px;bottom:8px;font-style:normal;font-weight:800;opacity:.35;font-size:22px;transform:rotate(-12deg)}
+.card.qr{background:#fff;display:flex;align-items:center;justify-content:center}
+.card.qr div{width:110px;height:110px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/22px 22px}
+.beam{position:absolute;left:0;right:0;height:4px;background:var(--lime);box-shadow:0 0 12px var(--lime);top:0;animation:beam 1.6s linear infinite}
+@keyframes beam{from{top:0}50%{top:150px}to{top:0}}
+.bar{height:14px;border-radius:8px;background:#24405F;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);width:50%}
+.st{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;background:var(--lime);color:#0E1A2B}
+.st.warn{background:var(--warn)}.st.bad{background:var(--bad)}
+.box{background:var(--panel);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+</style>
+<aside class="phone" aria-label="Driver phone showing the illustrative Nuqati app">
+<p class="app">Nuqati</p>
+<div class="tabs" role="tablist">
+<button type="button" class="on" data-tab="drive">Driving</button>
+<button type="button" data-tab="docs">Documents</button>
+<button type="button" data-tab="maint">Service</button>
+</div>
+
+<div class="pane on" id="p-drive">
+<div class="ringrow">
+<div class="ringbox"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="#24405F" stroke-width="12"/><circle id="arc" cx="64" cy="64" r="54" fill="none" stroke="#B8E04A" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><b id="score"></b></div>
+<div><div class="spd" id="spd"><b id="kmh"></b><span>km/h</span></div><div class="limit" title="Road limit">80</div></div>
+</div>
+<div class="alert" id="alert" role="status" aria-live="polite"></div>
+<div class="cnt"><div><b id="c-s"></b>Speeding</div><div><b id="c-b"></b>Harsh brake</div><div><b id="c-a"></b>Harsh accel.</div></div>
+<p class="hint">Two points per event, three for excessive speeding. In the system the voice alert sounds after 10 seconds by default; here after 3 seconds to keep the demo quick.</p>
+</div>
+
+<div class="pane" id="p-docs">
+<div id="doclist"></div>
+<div class="doc"><p>Insurance<small class="ok">Valid · kept by the fleet manager</small></p></div>
+<p class="hint">The driver never types a date: he photographs the card, and the system reads it and checks that it is his.</p>
+</div>
+
+<div class="pane" id="p-maint">
+<div class="box"><p>Odometer: <b id="odo"></b> km</p><p class="hint">Distance runs 50 times faster in the simulation.</p></div>
+<div class="box"><p>Engine oil <span class="st" id="oilst"></span></p><div class="bar"><i id="oilbar"></i></div><p id="oiltxt"></p>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost" id="add500">+500 km</button><button type="button" class="btn alt" id="ticket">Ask workshop</button><button type="button" class="btn" id="oildone">Oil changed</button></div>
+<p class="hint" id="tk"></p></div>
+<div class="box"><p>Tyres <span class="st">OK</span></p><p>Gear oil <span class="st">OK</span></p><p>Spark plugs <span class="st">OK</span></p></div>
+</div>
+
+<div class="scan" id="scan"><p id="scant"></p><div class="card" id="scard"></div><p class="hint" id="scanr"></p><button type="button" class="btn ghost" id="scanx">Close</button></div>
+</aside>
+</div>
+
+<style>
+.log{margin-top:16px;background:var(--panel);border-radius:16px;padding:12px 16px}
+.log h2{font-size:16px;margin-bottom:6px}
+.log ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;max-height:210px;overflow:auto}
+.log li{font-size:14px;display:flex;gap:10px}
+.log li span{color:var(--mut);min-width:54px}
+.log li.e{color:var(--warn)}.log li.b{color:var(--bad)}.log li.g{color:var(--lime)}
+</style>
+<section class="log"><h2>Notes (as they reach the fleet manager)</h2><ol id="log"></ol></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var LIMIT=80,OIL_INT=5000,OIL_WARN=1000;
+var DOCS=[
+ {id:"lic",n:"Driving licence",t:"Driving licence · sample card",l:["Name: Sample Driver","ID number: 2•••••••••","Expiry: 2031/03/14"],r:"The ID number matches the driver's profile. Expires 14 March 2031."},
+ {id:"iq",n:"Iqama",t:"Iqama · sample card",l:["Name: Sample Driver","ID number: 2•••••••••","Expiry: 2027/08/02"],r:"The ID number matches the driver's profile. Expires 2 August 2027."},
+ {id:"reg",n:"Registration",t:"Registration · sample card",l:["Plate: ABC 1234","Expiry: ١٤٤٩/٠٧/٢٢ هـ"," "],r:"The plate matches the vehicle. The Hijri date was converted to 20 December 2027."},
+ {id:"mvpi",n:"Periodic inspection",t:"Inspection sticker · sample QR code",qr:1,r:"The sticker's code was read. The inspection is valid until 30 June 2027."}
+];
+function fresh(){return{v:0,score:100,cs:0,cb:0,ca:0,odo:44200,last:40000,docs:{},tk:0}}
+var S=fresh(),gas=false,brk=false,gp=0,bp=0,hist=[],over=0,epi=null,cool={b:0,a:0},beepAt=0,flash=0,note="",noteT=0,road=0,sign=0.2,t0=0,sim=0,ac=null,sound=false;
+
+function clock(){var s=Math.floor(sim),m=Math.floor(s/60);s=s%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function log(txt,cls){var li=document.createElement("li");if(cls)li.className=cls;var sp=document.createElement("span");sp.textContent=clock();li.appendChild(sp);li.appendChild(document.createTextNode(txt));var ol=$("log");ol.insertBefore(li,ol.firstChild);while(ol.children.length>40)ol.removeChild(ol.lastChild)}
+function beep(f,d){if(!sound||!ac)return;try{var o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f||880;g.gain.value=0.06;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(d||0.25))}catch(e){}}
+function setAlert(txt,cls){var a=$("alert");a.className="alert"+(cls?" "+cls:"");a.textContent=txt}
+function penal(n){S.score=Math.max(0,S.score-n)}
+
+function step(dt){
+ sim+=dt;
+ gp+=((gas?1:0)-gp)*Math.min(1,dt*(gas?2.2:6));
+ bp+=((brk?1:0)-bp)*Math.min(1,dt*(brk?4:9));
+ var acc=gp*14*(1-S.v/200),drag=S.v>0?0.6+S.v*0.012:0,dec=bp*46;
+ S.v=Math.max(0,Math.min(200,S.v+(acc-drag-dec)*dt));
+ var km=S.v*dt/3600*50;S.odo+=km;road+=S.v*dt*0.02;
+ sign+=S.v*dt*0.0011;if(sign>1.25)sign=0;
+ hist.push([sim,S.v]);while(hist.length&&sim-hist[0][0]>1.05)hist.shift();
+ var v1=hist[0][1];cool.b-=dt;cool.a-=dt;
+ if(brk&&v1-S.v>=24&&cool.b<=0){cool.b=4;S.cb++;penal(2);flash=1;note="Harsh braking!";noteT=2.5;beep(520,0.35);
+  setAlert("Harsh braking. Avoid sudden braking and keep a safe distance.","bad");log("Harsh braking: from "+Math.round(v1)+" to "+Math.round(S.v)+" km/h within a second (−2)","b")}
+ if(gas&&S.v-v1>=10.5&&cool.a<=0){cool.a=5;S.ca++;penal(2);note="Harsh acceleration";noteT=2;beep(660,0.2);
+  setAlert("Harsh acceleration. Accelerate gently.","warn");log("Harsh acceleration: +"+Math.round(S.v-v1)+" km/h within a second (−2)","e")}
+ if(S.v>LIMIT+0.5){
+  over+=dt;
+  if(!epi){epi={peak:S.v,alerted:false,sev:false};setAlert("You are over the road limit of 80 km/h.","warn")}
+  epi.peak=Math.max(epi.peak,S.v);
+  if(over>=3&&!epi.alerted){epi.alerted=true;S.cs++;penal(2);beepAt=sim+4;beep(880,0.5);setAlert("🔊 You have exceeded the speed limit.","warn");log("Over the road limit of 80: voice alert to the driver (−2)","e")}
+  if(epi.alerted&&S.v>110&&!epi.sev){epi.sev=true;penal(1);beep(990,0.6);setAlert("🔊 Do not speed. Slow down now.","bad");log("Excessive speeding above 110 km/h (1 more point)","b")}
+  if(epi.alerted&&sim>=beepAt){beepAt=sim+4;beep(epi.sev?990:880,0.5)}
+ }else if(epi){
+  if(epi.alerted)log("Speeding ended. Peak "+Math.round(epi.peak)+" km/h, lasted "+Math.round(over)+" s","g");
+  setAlert(epi.alerted?"Back within the road limit. Well done.":"Driving within the limit.");epi=null;over=0;
+ }
+ if(flash>0)flash=Math.max(0,flash-dt*1.6);if(noteT>0)noteT-=dt;
+ var rem=OIL_INT-(S.odo-S.last);
+ if(rem<=0&&!step.late){step.late=true;log("Engine oil overdue: reminder to the driver and the fleet manager","b")}
+ if(rem>0)step.late=false;
+}
+
+/* ---------- drawing ---------- */
+var cv=$("cv"),ctx=cv.getContext("2d"),W=960,H=600,HZ=250;
+function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function hw(d){return 46+640*d}
+function draw(){
+ var shake=flash>0?(Math.random()-0.5)*10*flash:0;
+ ctx.save();ctx.translate(0,shake);
+ var g=ctx.createLinearGradient(0,0,0,HZ);g.addColorStop(0,"#7fb9ee");g.addColorStop(1,"#e6f1fb");ctx.fillStyle=g;ctx.fillRect(0,-20,W,HZ+20);
+ ctx.fillStyle="#b9a27a";ctx.beginPath();ctx.moveTo(0,HZ);ctx.lineTo(120,222);ctx.lineTo(260,HZ-6);ctx.lineTo(380,228);ctx.lineTo(520,HZ-4);ctx.lineTo(700,216);ctx.lineTo(860,HZ-8);ctx.lineTo(960,232);ctx.lineTo(960,HZ);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#d8c193";ctx.fillRect(0,HZ,W,H-HZ);
+ ctx.fillStyle="#3b4048";ctx.beginPath();ctx.moveTo(480-hw(0),HZ);ctx.lineTo(480+hw(0),HZ);ctx.lineTo(480+hw(1),H);ctx.lineTo(480-hw(1),H);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="#f3f3ee";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(480-hw(0)+4,HZ);ctx.lineTo(480-hw(1)+60,H);ctx.moveTo(480+hw(0)-4,HZ);ctx.lineTo(480+hw(1)-60,H);ctx.stroke();
+ var N=9,i,f,d,y;
+ for(i=0;i<N;i++){f=((i+road)%N)/N;d=f*f;y=HZ+350*d;
+  ctx.fillStyle="#f6e58a";var dw=3+16*d,dl=8+70*d;ctx.fillRect(480-dw/2,y,dw,dl);
+  var px=hw(d)+18+40*d,ph=10+120*d;ctx.fillStyle="#5c6570";ctx.fillRect(480-px,y-ph,2+5*d,ph);ctx.fillRect(480+px,y-ph,2+5*d,ph)}
+ if(sign<=1){d=sign*sign;y=HZ+350*d;var sx=480+hw(d)+50+70*d,r=8+62*d;
+  ctx.fillStyle="#6b7480";ctx.fillRect(sx-2-3*d,y-r*2.6,4+6*d,r*2.6);
+  ctx.beginPath();ctx.arc(sx,y-r*2.6,r,0,6.283);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=Math.max(2,r*0.22);ctx.strokeStyle="#d6362f";ctx.stroke();
+  if(r>12){ctx.fillStyle="#111";ctx.font="800 "+Math.round(r*0.95)+"px system-ui,Tahoma,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("80",sx,y-r*2.6+1)}}
+ ctx.restore();
+ /* cabin */
+ ctx.fillStyle="#0b1017";ctx.fillRect(0,0,W,26);
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(78,0);ctx.lineTo(0,360);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(W-78,0);ctx.lineTo(W,360);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#161d27";rr(396,18,168,44,12);ctx.fill();ctx.fillStyle="#2a3644";rr(404,24,152,32,8);ctx.fill();
+ ctx.fillStyle="#141b25";ctx.beginPath();ctx.moveTo(0,440);ctx.quadraticCurveTo(480,372,W,440);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="#2a3644";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,440);ctx.quadraticCurveTo(480,372,W,440);ctx.stroke();
+ ctx.fillStyle="#0c1219";ctx.beginPath();ctx.ellipse(480,452,150,78,0,Math.PI,0);ctx.fill();
+ /* gauge */
+ var cx=480,cy=470,R=62,a0=Math.PI*0.85,a1=Math.PI*2.15;
+ ctx.lineWidth=8;ctx.strokeStyle="#2a3644";ctx.beginPath();ctx.arc(cx,cy,R,a0,a1);ctx.stroke();
+ var aL=a0+(a1-a0)*LIMIT/200,aV=a0+(a1-a0)*S.v/200;
+ ctx.strokeStyle=S.v>110?"#FF8A7A":S.v>LIMIT?"#F2C14E":"#B8E04A";ctx.beginPath();ctx.arc(cx,cy,R,a0,Math.max(a0+0.01,aV));ctx.stroke();
+ ctx.strokeStyle="#d6362f";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx+Math.cos(aL)*(R-10),cy+Math.sin(aL)*(R-10));ctx.lineTo(cx+Math.cos(aL)*(R+8),cy+Math.sin(aL)*(R+8));ctx.stroke();
+ ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(aV)*(R-12),cy+Math.sin(aV)*(R-12));ctx.stroke();
+ ctx.fillStyle="#EEF2EA";ctx.font="800 30px system-ui,Tahoma,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(Math.round(S.v)),cx,cy+26);
+ /* wheel + hands */
+ var wx=480,wy=600,WR=205,sw=Math.sin(sim*1.3)*0.035*Math.min(1,S.v/60);
+ ctx.save();ctx.translate(wx,wy);ctx.rotate(sw);
+ ctx.lineWidth=30;ctx.strokeStyle="#262f3b";ctx.beginPath();ctx.arc(0,0,WR,0,6.283);ctx.stroke();
+ ctx.lineWidth=5;ctx.strokeStyle="#3b4757";ctx.beginPath();ctx.arc(0,0,WR+13,0,6.283);ctx.stroke();
+ ctx.lineWidth=26;ctx.strokeStyle="#1f2731";ctx.beginPath();ctx.moveTo(-WR+14,-20);ctx.lineTo(WR-14,-20);ctx.stroke();
+ ctx.fillStyle="#1a212b";rr(-70,-62,140,84,22);ctx.fill();ctx.fillStyle="#B8E04A";ctx.font="800 20px system-ui,Tahoma,sans-serif";ctx.fillText("Nuqati",0,-20);
+ hand(-1);hand(1);
+ ctx.restore();
+ function hand(s){var a=-Math.PI/2+s*1.02,hx=Math.cos(a)*WR,hy=Math.sin(a)*WR;
+  ctx.lineCap="round";ctx.lineWidth=62;ctx.strokeStyle="#22476b";ctx.beginPath();ctx.moveTo(s*330,40);ctx.lineTo(hx+s*26,hy+34);ctx.stroke();
+  ctx.lineWidth=8;ctx.strokeStyle="#B8E04A";ctx.beginPath();ctx.moveTo(hx+s*46,hy+22);ctx.lineTo(hx+s*6,hy+58);ctx.stroke();
+  ctx.fillStyle="#c9966c";ctx.beginPath();ctx.ellipse(hx,hy,40,30,a+Math.PI/2,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.ellipse(hx-s*22,hy-22,13,24,s*0.5,0,6.283);ctx.fill();
+  ctx.strokeStyle="#a8774f";ctx.lineWidth=3;for(var k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(hx+k*13-s*4,hy-20);ctx.lineTo(hx+k*13+s*4,hy+6);ctx.stroke()}
+  ctx.lineCap="butt"}
+ if(flash>0){ctx.fillStyle="rgba(255,90,70,"+(0.28*flash)+")";ctx.fillRect(0,0,W,H)}
+ if(noteT>0){ctx.font="800 34px system-ui,Tahoma,sans-serif";var tw=ctx.measureText(note).width+48;ctx.fillStyle="rgba(10,19,32,.88)";rr(480-tw/2,120,tw,62,16);ctx.fill();ctx.fillStyle="#FF8A7A";ctx.fillText(note,480,152)}
+ if(epi&&epi.alerted&&Math.floor(sim*2)%2===0){ctx.strokeStyle="#F2C14E";ctx.lineWidth=10;ctx.strokeRect(5,5,W-10,H-10)}
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+
+/* ---------- phone UI ---------- */
+function ui(){
+ $("score").textContent=S.score;$("arc").setAttribute("stroke-dashoffset",(339.3*(1-S.score/100)).toFixed(1));
+ $("arc").setAttribute("stroke",S.score>=80?"#B8E04A":S.score>=60?"#F2C14E":"#FF8A7A");
+ $("kmh").textContent=Math.round(S.v);$("spd").className="spd"+(S.v>110?" sev":S.v>LIMIT?" over":"");
+ $("c-s").textContent=S.cs;$("c-b").textContent=S.cb;$("c-a").textContent=S.ca;
+ $("odo").textContent=Math.round(S.odo).toLocaleString("en-US");
+ var rem=OIL_INT-(S.odo-S.last),st=$("oilst");
+ $("oilbar").style.width=Math.max(0,Math.min(100,rem/OIL_INT*100))+"%";
+ $("oilbar").style.background=rem<=0?"#FF8A7A":rem<=OIL_WARN?"#F2C14E":"#B8E04A";
+ if(rem<=0){st.textContent="Overdue";st.className="st bad";$("oiltxt").textContent=Math.round(-rem).toLocaleString("en-US")+" km past due"}
+ else if(rem<=OIL_WARN){st.textContent="Due soon";st.className="st warn";$("oiltxt").textContent="In "+Math.round(rem).toLocaleString("en-US")+" km"}
+ else{st.textContent="OK";st.className="st";$("oiltxt").textContent="In "+Math.round(rem).toLocaleString("en-US")+" km"}
+ $("tk").textContent=S.tk===1?"Workshop ticket open: New · Medium priority":S.tk===2?"Last ticket: done, and the count started again":"";
+}
+function docsUI(){
+ var box=$("doclist");box.textContent="";
+ DOCS.forEach(function(d){var row=document.createElement("div");row.className="doc";row.style.marginBottom="10px";
+  var p=document.createElement("p");p.textContent=d.n;var sm=document.createElement("small");var done=S.docs[d.id];
+  sm.textContent=done?"Scanned · saved":"Not scanned yet";if(done)sm.className="ok";p.appendChild(sm);
+  var b=document.createElement("button");b.type="button";b.className="btn"+(done?" ghost":"");b.textContent=done?"Scan again":(d.qr?"Scan code":"Photo");
+  b.addEventListener("click",function(){scan(d)});row.appendChild(p);row.appendChild(b);box.appendChild(row)});
+}
+var scanTimer=0;
+function scan(d){
+ tab("docs");var c=$("scard");c.textContent="";c.className="card"+(d.qr?" qr":"");
+ if(d.qr){c.appendChild(document.createElement("div"))}
+ else{var b=document.createElement("b");b.textContent=d.t;c.appendChild(b);d.l.forEach(function(x){var p=document.createElement("p");p.textContent=x;c.appendChild(p)});var w=document.createElement("i");w.textContent="SAMPLE";c.appendChild(w)}
+ var beam=document.createElement("span");beam.className="beam";c.appendChild(beam);
+ $("scant").textContent="Reading: "+d.n+" …";$("scanr").textContent="Point the camera at the "+(d.qr?"inspection sticker":"card")+".";
+ $("scan").className="scan on";clearTimeout(scanTimer);
+ scanTimer=setTimeout(function(){if(beam.parentNode)beam.parentNode.removeChild(beam);S.docs[d.id]=1;$("scant").textContent="✓ Saved: "+d.n;$("scanr").textContent=d.r;beep(1200,0.15);log("Document: "+d.n+" scanned and saved","g");docsUI()},1900);
+}
+function tab(n){Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.className=b.getAttribute("data-tab")===n?"on":""});
+ ["drive","docs","maint"].forEach(function(k){$("p-"+k).className="pane"+(k===n?" on":"")})}
+
+/* ---------- input ---------- */
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==="suspended"){try{ac.resume()}catch(e){}}}
+function hold(el,set){
+ el.addEventListener("pointerdown",function(e){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}set(true);el.classList.add("on")});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){el.addEventListener(n,function(){set(false);el.classList.remove("on")})});
+ el.addEventListener("contextmenu",function(e){e.preventDefault()});
+}
+hold($("gas"),function(x){gas=x});hold($("brake"),function(x){brk=x});
+addEventListener("keydown",function(e){if(e.key==="ArrowUp"){gas=true;$("gas").classList.add("on");e.preventDefault()}if(e.key==="ArrowDown"||e.key===" "){brk=true;$("brake").classList.add("on");e.preventDefault()}});
+addEventListener("keyup",function(e){if(e.key==="ArrowUp"){gas=false;$("gas").classList.remove("on")}if(e.key==="ArrowDown"||e.key===" "){brk=false;$("brake").classList.remove("on")}});
+addEventListener("blur",function(){gas=brk=false});
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.addEventListener("click",function(){tab(b.getAttribute("data-tab"))})});
+$("snd").addEventListener("click",function(){sound=!sound;if(sound){audio();beep(880,0.15)}$("snd").textContent="Sound: "+(sound?"on":"off")});
+$("rst").addEventListener("click",function(){S=fresh();epi=null;over=0;hist=[];sim=0;step.late=false;$("log").textContent="";setAlert("Start driving: press the gas pedal.");docsUI();log("A new trip started","g")});
+$("sticker").addEventListener("click",function(){scan(DOCS[3])});
+$("scanx").addEventListener("click",function(){$("scan").className="scan";clearTimeout(scanTimer)});
+$("add500").addEventListener("click",function(){S.odo+=500});
+$("ticket").addEventListener("click",function(){if(S.tk!==1){S.tk=1;log("Workshop request: engine oil change (new ticket)","e")}});
+$("oildone").addEventListener("click",function(){S.last=S.odo;if(S.tk===1)S.tk=2;step.late=false;log("Oil changed at "+Math.round(S.odo).toLocaleString("en-US")+" km. The reminder started again","g")});
+
+/* ---------- boot ---------- */
+function frame(ts){var dt=t0?Math.min(0.05,(ts-t0)/1000):0;t0=ts;step(dt);draw();ui();requestAnimationFrame(frame)}
+function start(d){
+ if(d&&typeof d.score==="number"){["score","cs","cb","ca","odo","last","tk"].forEach(function(k){if(typeof d[k]==="number")S[k]=d[k]});if(d.docs&&typeof d.docs==="object")S.docs=d.docs}
+ fit();addEventListener("resize",fit);docsUI();setAlert("Start driving: press the gas pedal.");log("Trip started. Road limit 80 km/h","g");requestAnimationFrame(frame);
+}
+start({});
+})();
+</script>
+</body>
+</html>
