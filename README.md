@@ -19,6 +19,8 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | `platform.html` | The online maintenance platform for clients and companies |
 | `fleet.html` | Fleet contracts, with the control room demo |
 | `team.html` | Our team |
+| `investor-plan/index.html` | **Investor proposal** as slides (Arabic and English in one page), behind a password |
+| `investor-simulator/index.html` | **Interactive investor guide**, behind a password |
 
 ## Where to edit things
 
@@ -33,6 +35,10 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - **Simulators:** cars, gearboxes and timeline helpers in `assets/js/sim-data.js` (add a car by copying a line); services, issues, parts and step minutes in `assets/js/sim-service.js`; body pieces, actions and hours in `assets/js/sim-body.js`. All figures are indicative and labelled so on the page.
 - **Nuqati presentation:** each slide is one `<section id="…">` inside `presentation/index.html` (Arabic) and `presentation/en/index.html` (English), drawn on a fixed 1920×1080 canvas that the page scales to the screen. Change the words in both files; the shared look is the second half of the `<style>` block; the logo is `presentation/solutions-logo.png`. The app and dashboard screens on the slides are drawn illustrations with illustrative numbers and are labelled so.
 - **Oil-change calculator:** `assets/js/estimator.js`.
+
+## Investor pages (password)
+
+`investor-plan/` and `investor-simulator/` are each one file encrypted with [StatiCrypt](https://github.com/robinmoisson/staticrypt): the content is stored encrypted and opens in the visitor's browser only with the password. The readable sources and the password are **not** in this repository, and must never be added to it (the repository is public). Both pages carry `noindex` and are left out of `sitemap.xml` and of the site's menus. To change the text, rebuild the page from its source and encrypt it again with the same salt (`8cea86e4a5a6d8f11d0e90fae502f7e2`), so that "Remember me" keeps working across both pages; a new password means encrypting both pages again.
 
 ## Publish with GitHub Pages
 
