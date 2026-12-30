@@ -3,6 +3,7 @@
 
    PRICES    "From" prices, labour only: hours × RATE, less START_OFF. Parts are extra and quoted
              after inspection. h = labour hours (never shown on the site). free = no charge.
+             quote = no price shown, "after assessment" instead (body and paint).
              gram = refrigerant price in SAR per gram, shown as it is.
    RATE      Labour hour in SAR used to work out the prices, the same for every car.
    START_OFF The "from" price starts this share below the worked-out price (0.15 = 15%).
@@ -23,7 +24,7 @@
     { cat: 'service', ar: 'فحص كمبيوتر وتقرير الأعطال', en: 'Computer scan & fault report', free: 1, top: 1 },
     { cat: 'service', ar: 'فحص شامل للسيارة (قبل الشراء أو دوري)', en: 'Full inspection (pre-purchase or periodic)', free: 1, top: 1 },
     { cat: 'service', ar: 'فحص البطارية', en: 'Battery test', free: 1 },
-    { cat: 'service', ar: 'تغيير البطارية', en: 'Battery replacement', h: 0.3 },
+    { cat: 'service', ar: 'تغيير البطارية (أجرة التركيب)', en: 'Battery replacement (fitting)', free: 1 },
     { cat: 'service', ar: 'تغيير زيت القير', en: 'Gearbox fluid change', h: 1 },
     { cat: 'ac', ar: 'فحص التكييف وكشف التسريب', en: 'A/C check & leak test', free: 1, top: 1 },
     { cat: 'ac', ar: 'تعبئة فريون هنويل الأصلي (R-134a)', en: 'Original Honeywell refrigerant recharge (R-134a)', h: 1.5 },
@@ -36,8 +37,8 @@
     { cat: 'engine', ar: 'تون أب: بواجي وتنظيف الثروتل والبخاخات', en: 'Tune-up: plugs, throttle & injectors', h: 1.6, top: 1 },
     { cat: 'engine', ar: 'تغيير الكلتش', en: 'Clutch replacement', h: 5 },
     { cat: 'engine', ar: 'توضيب المحرك', en: 'Engine overhaul', h: 24 },
-    { cat: 'body', ar: 'دهان قطعة واحدة', en: 'Paint one panel', h: 4.5 },
-    { cat: 'body', ar: 'شفط طعجة بدون دهان', en: 'Paintless dent repair', h: 1.2 }
+    { cat: 'body', ar: 'دهان قطعة واحدة', en: 'Paint one panel', quote: 1 },
+    { cat: 'body', ar: 'شفط طعجة بدون دهان', en: 'Paintless dent repair', quote: 1 }
   ];
   var CATS = [
     { id: 'all', ar: 'الكل', en: 'All' },
@@ -97,12 +98,13 @@
         '<div class="pr-list">' + list.map(function (p, i) {
           return '<div class="pr-row" style="--i:' + i + '"><div><b>' + t(p.ar, p.en) + '</b></div>' +
             '<div class="pr-price">' + (p.free ? '<b class="pr-free">' + t('مجاناً', 'Free') + '</b>' :
+              p.quote ? '<b class="pr-free pr-quote">' + t('حسب التقييم', 'After assessment') + '</b>' :
               p.gram ? '<small>' + t('سعر الغرام', 'Per gram') + '</small><b>' + p.gram + ' <i>' + t('ر.س', 'SAR') + '</i></b>' :
               '<small>' + t('يبدأ من', 'From') + '</small><b>' + num(from(p)) + ' <i>' + t('ر.س', 'SAR') + '</i></b>') + '</div>' +
             '<button type="button" class="pr-book" data-book="' + bookId(p.cat) + '" aria-label="' + t('احجز', 'Book') + '">' + t('احجز', 'Book') + '</button></div>';
         }).join('') + '</div>' +
-        '<p class="pr-note">' + t('كل الفحوصات مجانية. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة. سعر الغاز الجديد بالغرام حسب الكمية التي تحتاجها سيارتك. القطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
-          'All checks are free. Prices start from the amount shown, cover labour only and vary by car. The new refrigerant is priced per gram, by the amount your car needs. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
+        '<p class="pr-note">' + t('كل الفحوصات وتركيب البطارية مجاناً. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة. سعر الغاز الجديد بالغرام حسب الكمية التي تحتاجها سيارتك. السمكرة والدهان يُحدد سعرهما بعد التقييم. القطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
+          'All checks and battery fitting are free. Prices start from the amount shown, cover labour only and vary by car. The new refrigerant is priced per gram, by the amount your car needs. Body and paint are priced after assessment. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
     }
     box.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cat]');
