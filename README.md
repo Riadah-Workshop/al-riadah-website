@@ -28,6 +28,8 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - **Team:** add a person in `assets/js/team.js` (copy a block) and put their portrait in `assets/img/team/`. They appear on the home page and the team page automatically.
 - **Goals:** the five goals are in `assets/js/site.js` (`GOALS`), shown on the home and Nuqati pages.
 - **Header, footer, WhatsApp button, phone number, portal links:** top of `assets/js/site.js`.
+- **Fonts:** served from `assets/fonts/` (IBM Plex Sans Arabic and DM Sans), declared at the top of `assets/css/site.css`.
+- **Footer links:** the plain links inside `<footer class="site-footer">` in each HTML file are for search engines and visitors without JavaScript; `site.js` replaces them. Add a new page there too.
 - **Colours:** `assets/css/site.css`, variables at the top. The palette follows the Nuqati logo (navy `--bg`, lime `--lime`).
 - **Logo:** `assets/img/logo-emblem.png` (header, watermarks, team cards) and `assets/img/logo-full.png` (footer).
 - **Homepage journey:** markup in `index.html` (`.journey`), behaviour in `assets/js/journey.js`.
