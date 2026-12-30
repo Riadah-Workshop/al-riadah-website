@@ -13,6 +13,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | `index.html` | Home: hero, the scroll-driven **car journey**, what makes us different, goals, programs, services, team |
 | `simulators.html` | **Maintenance simulator** (service → car → gearbox, common issues, parts, step-by-step job with times) and **bodywork simulator** (click each damaged piece, choose repair / paint / replace) |
 | `services.html` | All eight services, maintenance tips, oil-change calculator, FAQ |
+| `car-mechanic.html`, `engine-overhaul.html`, `car-ac-repair.html`, `car-electrical-repair.html`, `car-body-paint.html`, `gearbox-repair.html` | One page per main service: signs, steps, prices, FAQ. Their prices come from `assets/js/trust.js` (`page`) |
 | `nuqati.html` | Nuqati program with the **live control room** demo, its six features and goals |
 | `presentation/index.html`, `presentation/en/index.html` | **Nuqati presentation** by role (Arabic and English), 17 slides with next / previous, arrow keys, swipe, full screen and a link per slide (`#s5`). On a phone held upright all slides are listed one under another. Slide 16 shows the cockpit simulation live |
 | `simulation/index.html`, `simulation/en/index.html` | Nuqati **driver cockpit simulation** (Arabic and English): gas and brake pedals, the 80 km/h road-limit alert, harsh-braking notes, sample document and inspection-sticker scans, oil-change tracker. One self-contained file each; an illustrative demo, not the real app |

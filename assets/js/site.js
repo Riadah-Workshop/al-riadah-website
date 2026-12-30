@@ -30,6 +30,9 @@
 
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (page === '' || page === 'index.html') page = './';
+  // The service pages sit under "Services" in the menu
+  var SERVICE_PAGES = ['car-mechanic.html', 'engine-overhaul.html', 'car-ac-repair.html', 'car-electrical-repair.html', 'car-body-paint.html', 'gearbox-repair.html'];
+  var navPage = SERVICE_PAGES.indexOf(page) > -1 ? 'services.html' : page;
 
   /* ---------- Shared chrome ---------- */
   function buildHeader() {
@@ -42,7 +45,7 @@
             return '<a href="' + g.href + '"' + a + '><b data-en="' + g.en + '">' + g.ar + '</b><small data-en="' + g.sen + '">' + g.sar + '</small></a>';
           }).join('') + '</div></div>';
       }
-      var active = n.href === page ? ' class="active" aria-current="page"' : '';
+      var active = n.href === navPage ? ' class="active"' + (navPage === page ? ' aria-current="page"' : '') : '';
       return '<a href="' + n.href + '"' + active + ' data-en="' + n.en + '">' + n.ar + '</a>';
     }).join('');
     return '<a class="brand" href="./" aria-label="Al-Riadah">' + LOGO +
@@ -61,13 +64,20 @@
       '<div class="footer-grid">' +
       '<div><a href="./" aria-label="Al-Riadah"><img class="footer-logo" src="assets/img/logo-full.png" alt="شعار حلول الريادة لصيانة السيارات" width="400" height="219" loading="lazy"></a>' +
       '<p data-en="An automotive service centre in Thuqbah Industrial Area, Al Khobar. Technician expertise, documented digitally.">مركز صيانة سيارات في صناعية الثقبة بالخبر. خبرة الفنيين، موثقة رقمياً.</p></div>' +
+      '<div><h4 data-en="Services">الخدمات</h4><ul>' +
+      '<li><a href="car-mechanic.html" data-en="Mechanical and tune-up">الميكانيكا والتصفية</a></li>' +
+      '<li><a href="engine-overhaul.html" data-en="Engine overhaul">توضيب المكاين</a></li>' +
+      '<li><a href="car-ac-repair.html" data-en="Car A/C">تكييف السيارات</a></li>' +
+      '<li><a href="car-electrical-repair.html" data-en="Auto electrics">كهرباء السيارات</a></li>' +
+      '<li><a href="car-body-paint.html" data-en="Body and paint">السمكرة والبوية</a></li>' +
+      '<li><a href="gearbox-repair.html" data-en="Gearbox repair">إصلاح القير</a></li>' +
+      '<li><a href="services.html" data-en="All services">كل الخدمات</a></li></ul></div>' +
       '<div><h4 data-en="Programs">البرامج</h4><ul>' +
       '<li><a href="nuqati.html" data-en="Nuqati">نقاطي</a></li>' +
       '<li><a href="platform.html" data-en="Maintenance platform">منصة الصيانة</a></li>' +
       '<li><a href="fleet.html" data-en="Fleet contracts">عقود الأساطيل</a></li>' +
       '<li><a href="team.html" data-en="Our team">فريقنا</a></li></ul></div>' +
       '<div><h4 data-en="Digital">الخدمات الرقمية</h4><ul>' +
-      '<li><a href="services.html" data-en="Services">الخدمات</a></li>' +
       '<li><a href="simulators.html" data-en="Service &amp; bodywork simulators">محاكي الصيانة والسمكرة</a></li>' +
       '<li><a href="' + PORTAL_URL + '" target="_blank" rel="noopener" data-en="Client portal login ↗">دخول بوابة العملاء ↗</a></li>' +
       '<li><a href="' + NUQATI_URL + '" target="_blank" rel="noopener" data-en="Nuqati dashboard ↗">لوحة نقاطي ↗</a></li></ul></div>' +
