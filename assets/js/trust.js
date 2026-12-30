@@ -23,7 +23,7 @@
     { cat: 'service', ar: 'فحص كمبيوتر وتقرير الأعطال', en: 'Computer scan & fault report', free: 1, top: 1 },
     { cat: 'service', ar: 'فحص شامل للسيارة (قبل الشراء أو دوري)', en: 'Full inspection (pre-purchase or periodic)', free: 1, top: 1 },
     { cat: 'service', ar: 'فحص البطارية', en: 'Battery test', free: 1 },
-    { cat: 'service', ar: 'تغيير البطارية', en: 'Battery replacement', h: 0.3 },
+    { cat: 'service', ar: 'تغيير البطارية (أجرة التركيب)', en: 'Battery replacement (fitting)', free: 1 },
     { cat: 'service', ar: 'تغيير زيت القير', en: 'Gearbox fluid change', h: 1 },
     { cat: 'ac', ar: 'فحص التكييف وكشف التسريب', en: 'A/C check & leak test', free: 1, top: 1 },
     { cat: 'ac', ar: 'تعبئة فريون هنويل الأصلي (R-134a)', en: 'Original Honeywell refrigerant recharge (R-134a)', h: 1.5 },
@@ -101,8 +101,8 @@
               '<small>' + t('يبدأ من', 'From') + '</small><b>' + num(from(p)) + ' <i>' + t('ر.س', 'SAR') + '</i></b>') + '</div>' +
             '<button type="button" class="pr-book" data-book="' + bookId(p.cat) + '" aria-label="' + t('احجز', 'Book') + '">' + t('احجز', 'Book') + '</button></div>';
         }).join('') + '</div>' +
-        '<p class="pr-note">' + t('كل الفحوصات مجانية. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة. سعر الغاز الجديد بالغرام حسب الكمية التي تحتاجها سيارتك. القطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
-          'All checks are free. Prices start from the amount shown, cover labour only and vary by car. The new refrigerant is priced per gram, by the amount your car needs. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
+        '<p class="pr-note">' + t('كل الفحوصات وتركيب البطارية مجاناً. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة. سعر الغاز الجديد بالغرام حسب الكمية التي تحتاجها سيارتك. القطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
+          'All checks and battery fitting are free. Prices start from the amount shown, cover labour only and vary by car. The new refrigerant is priced per gram, by the amount your car needs. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
     }
     box.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cat]');
