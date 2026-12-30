@@ -3,6 +3,7 @@
 
    PRICES    "From" prices, labour only: hours × RATE, less START_OFF. Parts are extra and quoted
              after inspection. h = labour hours (never shown on the site). free = no charge.
+             gram = refrigerant price in SAR per gram, shown as it is.
    RATE      Labour hour in SAR used to work out the prices, the same for every car.
    START_OFF The "from" price starts this share below the worked-out price (0.15 = 15%).
    WARRANTY  One card per type of job.
@@ -25,7 +26,8 @@
     { cat: 'service', ar: 'تغيير البطارية', en: 'Battery replacement', h: 0.3 },
     { cat: 'service', ar: 'تغيير زيت القير', en: 'Gearbox fluid change', h: 1 },
     { cat: 'ac', ar: 'فحص التكييف وكشف التسريب', en: 'A/C check & leak test', free: 1, top: 1 },
-    { cat: 'ac', ar: 'تعبئة الفريون', en: 'A/C refrigerant recharge', h: 1.5 },
+    { cat: 'ac', ar: 'تعبئة فريون هنويل الأصلي (R-134a)', en: 'Original Honeywell refrigerant recharge (R-134a)', h: 1.5 },
+    { cat: 'ac', ar: 'الغاز الجديد R-1234yf للسيارات الفارهة والحديثة', en: 'New R-1234yf refrigerant for luxury and newer cars', gram: 0.95 },
     { cat: 'ac', ar: 'تغيير كمبروسر المكيف', en: 'A/C compressor replacement', h: 4 },
     { cat: 'brakes', ar: 'تغيير فحمات الفرامل (محور واحد)', en: 'Brake pads (one axle)', h: 1, top: 1 },
     { cat: 'brakes', ar: 'فحمات وهوبات (محور واحد)', en: 'Pads & discs (one axle)', h: 1.6 },
@@ -95,11 +97,12 @@
         '<div class="pr-list">' + list.map(function (p, i) {
           return '<div class="pr-row" style="--i:' + i + '"><div><b>' + t(p.ar, p.en) + '</b></div>' +
             '<div class="pr-price">' + (p.free ? '<b class="pr-free">' + t('مجاناً', 'Free') + '</b>' :
+              p.gram ? '<small>' + t('سعر الغرام', 'Per gram') + '</small><b>' + p.gram + ' <i>' + t('ر.س', 'SAR') + '</i></b>' :
               '<small>' + t('يبدأ من', 'From') + '</small><b>' + num(from(p)) + ' <i>' + t('ر.س', 'SAR') + '</i></b>') + '</div>' +
             '<button type="button" class="pr-book" data-book="' + bookId(p.cat) + '" aria-label="' + t('احجز', 'Book') + '">' + t('احجز', 'Book') + '</button></div>';
         }).join('') + '</div>' +
-        '<p class="pr-note">' + t('كل الفحوصات مجانية. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة، والقطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
-          'All checks are free. Prices start from the amount shown, cover labour only and vary by car. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
+        '<p class="pr-note">' + t('كل الفحوصات مجانية. الأسعار تبدأ من المبلغ الظاهر وهي للعمالة فقط، وتختلف حسب السيارة. سعر الغاز الجديد بالغرام حسب الكمية التي تحتاجها سيارتك. القطع حسب اختيارك (أصلية أو مستعملة). السعر النهائي يُعتمد منك قبل بدء العمل، شامل ضريبة القيمة المضافة.',
+          'All checks are free. Prices start from the amount shown, cover labour only and vary by car. The new refrigerant is priced per gram, by the amount your car needs. Parts depend on your choice (genuine or used). You approve the final price before any work starts, VAT included.') + '</p>';
     }
     box.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cat]');
