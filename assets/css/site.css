@@ -647,7 +647,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-block: 70px 30px; background: var(--bg-2); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .footer-grid h4 { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 16px; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer-grid a:hover { color: var(--lime); }
@@ -1506,3 +1506,11 @@ button.ra-tag { border: 0; font: inherit; font-size: 12px; cursor: pointer; }
 
 /* Hold space for blocks that scripts fill in, so the page does not jump while loading */
 [data-team]:empty, [data-prices]:empty, [data-warranty]:empty, [data-visit]:empty { min-height: 100vh; }
+
+/* Breadcrumb on the service pages */
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+.crumbs a:hover { color: var(--lime); }
+.ticks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; color: var(--muted); }
+.ticks li { position: relative; padding-inline-start: 26px; }
+.ticks li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--lime); font-weight: 700; }
+.card .svc-note, .svc-note { margin: 18px 0 0; color: var(--muted); }

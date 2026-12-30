@@ -3,8 +3,10 @@
 
    PRICES    "From" prices, labour only: hours × RATE, less START_OFF. Parts are extra and quoted
              after inspection. h = labour hours (never shown on the site). free = no charge.
+             page = the service page that also shows the job.
              quote = no price shown, "after assessment" instead (body and paint).
              gram = refrigerant price in SAR per gram, shown as it is.
+             sar = a "from" price set by Emad, shown as it is.
    RATE      Labour hour in SAR used to work out the prices, the same for every car.
    START_OFF The "from" price starts this share below the worked-out price (0.15 = 15%).
    WARRANTY  One card per type of job.
@@ -20,25 +22,28 @@
   var RATE = 120, START_OFF = 0.15;
 
   var PRICES = [
-    { cat: 'service', ar: 'تغيير زيت وفلتر', en: 'Oil & filter change', h: 0.4, top: 1 },
-    { cat: 'service', ar: 'فحص كمبيوتر وتقرير الأعطال', en: 'Computer scan & fault report', free: 1, top: 1 },
+    { cat: 'service', ar: 'تغيير زيت وفلتر', en: 'Oil & filter change', page: 'mech', h: 0.4, top: 1 },
+    { cat: 'service', ar: 'فحص كمبيوتر وتقرير الأعطال', en: 'Computer scan & fault report', page: 'el', free: 1, top: 1 },
     { cat: 'service', ar: 'فحص شامل للسيارة (قبل الشراء أو دوري)', en: 'Full inspection (pre-purchase or periodic)', free: 1, top: 1 },
-    { cat: 'service', ar: 'فحص البطارية', en: 'Battery test', free: 1 },
-    { cat: 'service', ar: 'تغيير البطارية (أجرة التركيب)', en: 'Battery replacement (fitting)', free: 1 },
-    { cat: 'service', ar: 'تغيير زيت القير', en: 'Gearbox fluid change', h: 1 },
-    { cat: 'ac', ar: 'فحص التكييف وكشف التسريب', en: 'A/C check & leak test', free: 1, top: 1 },
-    { cat: 'ac', ar: 'تعبئة فريون هنويل الأصلي (R-134a)', en: 'Original Honeywell refrigerant recharge (R-134a)', h: 1.5 },
-    { cat: 'ac', ar: 'الغاز الجديد R-1234yf للسيارات الفارهة والحديثة', en: 'New R-1234yf refrigerant for luxury and newer cars', gram: 0.95 },
-    { cat: 'ac', ar: 'تغيير كمبروسر المكيف', en: 'A/C compressor replacement', h: 4 },
-    { cat: 'brakes', ar: 'تغيير فحمات الفرامل (محور واحد)', en: 'Brake pads (one axle)', h: 1, top: 1 },
+    { cat: 'service', ar: 'فحص البطارية', en: 'Battery test', page: 'el', free: 1 },
+    { cat: 'service', ar: 'تغيير البطارية (أجرة التركيب)', en: 'Battery replacement (fitting)', page: 'el', free: 1 },
+    { cat: 'service', ar: 'تغيير زيت القير', en: 'Gearbox fluid change', page: 'gear', h: 1 },
+    { cat: 'ac', ar: 'فحص التكييف وكشف التسريب', en: 'A/C check & leak test', page: 'ac', free: 1, top: 1 },
+    { cat: 'ac', ar: 'تعبئة فريون هنويل الأصلي (R-134a)', en: 'Original Honeywell refrigerant recharge (R-134a)', page: 'ac', h: 1.5 },
+    { cat: 'ac', ar: 'الغاز الجديد R-1234yf للسيارات الفارهة والحديثة', en: 'New R-1234yf refrigerant for luxury and newer cars', page: 'ac', gram: 0.95 },
+    { cat: 'ac', ar: 'تغيير كمبروسر المكيف', en: 'A/C compressor replacement', page: 'ac', h: 4 },
+    { cat: 'brakes', ar: 'تغيير فحمات الفرامل (محور واحد)', en: 'Brake pads (one axle)', page: 'mech', h: 1, top: 1 },
     { cat: 'brakes', ar: 'فحمات وهوبات (محور واحد)', en: 'Pads & discs (one axle)', h: 1.6 },
-    { cat: 'brakes', ar: 'تغيير المساعدات (زوج)', en: 'Shock absorbers (pair)', h: 2.5 },
+    { cat: 'brakes', ar: 'تغيير المساعدات (زوج)', en: 'Shock absorbers (pair)', page: 'mech', h: 2.5 },
     { cat: 'brakes', ar: 'ترصيص الأذرعة (ميزان)', en: 'Wheel alignment', h: 0.8 },
-    { cat: 'engine', ar: 'تون أب: بواجي وتنظيف الثروتل والبخاخات', en: 'Tune-up: plugs, throttle & injectors', h: 1.6, top: 1 },
-    { cat: 'engine', ar: 'تغيير الكلتش', en: 'Clutch replacement', h: 5 },
-    { cat: 'engine', ar: 'توضيب المحرك', en: 'Engine overhaul', h: 24 },
-    { cat: 'body', ar: 'دهان قطعة واحدة', en: 'Paint one panel', quote: 1 },
-    { cat: 'body', ar: 'شفط طعجة بدون دهان', en: 'Paintless dent repair', quote: 1 }
+    { cat: 'engine', ar: 'نصف تصفية المكينة', en: 'Half engine tune-up', page: 'mech', sar: 200 },
+    { cat: 'engine', ar: 'تصفية المكينة الكاملة', en: 'Full engine tune-up', page: 'mech', sar: 500, top: 1 },
+    { cat: 'engine', ar: 'تغيير الكلتش', en: 'Clutch replacement', page: 'gear', h: 5 },
+    { cat: 'engine', ar: 'توضيب مكينة 4 سلندر', en: 'Engine overhaul, 4 cylinders', page: 'eng', sar: 1950 },
+    { cat: 'engine', ar: 'توضيب مكينة 6 سلندر', en: 'Engine overhaul, 6 cylinders', page: 'eng', sar: 2680 },
+    { cat: 'engine', ar: 'توضيب مكينة 8 سلندر', en: 'Engine overhaul, 8 cylinders', page: 'eng', sar: 3050 },
+    { cat: 'body', ar: 'دهان قطعة واحدة', en: 'Paint one panel', page: 'body', quote: 1 },
+    { cat: 'body', ar: 'شفط طعجة بدون دهان', en: 'Paintless dent repair', page: 'body', quote: 1 }
   ];
   var CATS = [
     { id: 'all', ar: 'الكل', en: 'All' },
@@ -80,19 +85,19 @@
   var MAP_Q = 'ورشة حلول الريادة لصيانة السيارات، صناعية الثقبة، الخبر';
   var MAP_LINK = GOOGLE.url || ('https://maps.google.com/?q=' + encodeURIComponent(MAP_Q));
 
-  function from(p) { return Math.round(p.h * RATE * (1 - START_OFF) / 5) * 5; } // nearest 5 SAR
+  function from(p) { return p.sar || Math.round(p.h * RATE * (1 - START_OFF) / 5) * 5; } // nearest 5 SAR
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) { return n.toLocaleString('en-US'); }
   var t = R.t;
 
   /* ---------- Prices ---------- */
   document.querySelectorAll('[data-prices]').forEach(function (box) {
-    var compact = box.hasAttribute('data-compact');
+    var compact = box.hasAttribute('data-compact'), only = box.dataset.only; // only = one service page's jobs
     var st = { cat: 'all' };
     function render() {
-      var list = PRICES.filter(function (p) { return compact ? p.top : (st.cat === 'all' || p.cat === st.cat); });
+      var list = PRICES.filter(function (p) { return only ? p.page === only : compact ? p.top : (st.cat === 'all' || p.cat === st.cat); });
       box.innerHTML =
-        (compact ? '' : '<div class="pr-controls"><div class="pr-cats">' + CATS.map(function (c) {
+        (compact || only ? '' : '<div class="pr-controls"><div class="pr-cats">' + CATS.map(function (c) {
           return '<button type="button" data-cat="' + c.id + '" class="chip' + (st.cat === c.id ? ' on' : '') + '">' + t(c.ar, c.en) + '</button>';
         }).join('') + '</div></div>') +
         '<div class="pr-list">' + list.map(function (p, i) {
